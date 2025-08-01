@@ -1,0 +1,305 @@
+<div class="header py-7 py-lg-7" #gradiente>
+  <div class="container">
+    <div class="header-body text-center mb-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-6">
+          <h1 class="text-white">Bienvenido {{empresa}}!</h1>
+          <!-- <p class="text-lead text-light">Use these awesome forms to login or create new account in your project for free.</p> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="separator separator-bottom separator-skew zindex-100">
+    <svg x="0" y="0" viewBox="0 0 2560 100" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+      <polygon class="fill-default" points="2560 0 2560 100 0 100"></polygon>
+    </svg>
+  </div>
+</div>
+<!-- Page content -->
+<div class="container mt--8 ">
+  <div class="row justify-content-center">
+    <div class="col-md-12">
+      <div class="card bg-secondary shadow border-0">
+        <!-- <div class="card-header bg-transparent pb-5">
+          <div class="text-muted text-center mt-2 mb-3"><small>Sign in with</small></div>
+          <div class="btn-wrapper text-center">
+            <a href="javascript:void(0)" class="btn btn-neutral btn-icon">
+              <span class="btn-inner--icon"><img src="../assets/img/icons/common/github.svg"></span>
+              <span class="btn-inner--text">Github</span>
+            </a>
+            <a href="javascript:void(0)" class="btn btn-neutral btn-icon">
+              <span class="btn-inner--icon"><img src="../assets/img/icons/common/google.svg"></span>
+              <span class="btn-inner--text">Google</span>
+            </a>
+          </div>
+        </div> -->
+        <div class="card-body">
+          
+          
+          <form autocomplete="off" [formGroup]="myForm" >
+
+            <div class="pl-lg-4">
+              <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-Rfc">Rfc</label>
+                    <input type="text" id="input-Rfc" class="form-control" placeholder="Rfc" formControlName="Rfc" [class.is-invalid]="RfcNoValido" (keyup)="rfcKeyup()">
+                    <small *ngIf="RfcNoValido" class="text-danger">
+                      12 pos. personas morales y 13 pos. personas físicas
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-RazonSocial">Razón Social <span style="color: red;">(tal como se presenta en el SAT)</span></label>
+                    <input type="text" id="input-RazonSocial" class="form-control" placeholder="Razón Social" formControlName="RazonSocial" [class.is-invalid]="RazonSocialNoValido" (keyup)="razonSocialKeyup()">
+                    <small *ngIf="RazonSocialNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-RegimenFiscal">Régimen Fiscal</label>
+                    <select class="form-control" id="input-RegimenFiscal" formControlName="RegimenFiscal" [class.is-invalid]="RegimenFiscalNoValido">
+                      <option disabled selected>Seleccione</option>
+                      <option *ngFor="let regimen of catalogoRegimenFiscal" [value]="regimen.id">{{regimen.texto}}</option>
+                    </select>
+                    <small *ngIf="RegimenFiscalNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-CP">Código Postal</label>
+                    <input type="text" id="input-CP" class="form-control" placeholder="Código Postal" formControlName="CP" [class.is-invalid]="CPNoValido">
+                    <small *ngIf="CPNoValido" class="text-danger">
+                      Campo requerido (5 dígitos)
+                    </small>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <hr class="my-4" />
+            <div class="pl-lg-4">
+              <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-pass">Password de clave privada</label>
+                    <input type="password" id="input-pass" class="form-control" placeholder="Password de clave privada" formControlName="pass" [class.is-invalid]="passNoValido" autocomplete="off">
+                    <small *ngIf="passNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div> 
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-pass2">Repetir password de clave privada</label>
+                    <input type="password" id="input-pass2" class="form-control" placeholder="Repetir password de clave privada" formControlName="pass2" [class.is-invalid]="pass2NoValido" autocomplete="off">
+                    <small *ngIf="pass2NoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>               
+              </div>
+            </div>
+
+            <hr class="my-4" />
+            <div class="pl-lg-4">
+              <div class="row">
+                <div class="col-xl-9 col-lg-9 col-md-9 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-key">Clave privada CSD (.key)</label>
+                    <input type="text" id="input-key" class="form-control" placeholder="key" formControlName="key" [class.is-invalid]="keyNoValido">
+                    <small *ngIf="keyNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12 text-center">
+                  <div class="form-group">
+                    <a href="javascript:void(0)" class="mb-2 btn btn-sm btn-neutral"
+                       ngbTooltip="Buscar .key" (click)="cargarKey()" style="margin-top: 38px;">
+                      <span class="btn-inner--text">Buscar</span>
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="row" [hidden]="true">
+                <div class="col-12">
+                  <input type="file" name="key" id="fileInputKey" (change)="capturarFileKey($event)" #fileInputKey accept=".key" style="display: none;">
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-xl-9 col-lg-9 col-md-9 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-cer">Certificado CSD (.cer)</label>
+                    <input type="text" id="input-cer" class="form-control" placeholder="cer" formControlName="cer" [class.is-invalid]="cerNoValido">
+                    <small *ngIf="cerNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-xl-3 col-lg-3 col-md-3 col-sm-12 text-center">
+                  <div class="form-group">
+                    <a href="javascript:void(0)" class="mb-2 btn btn-sm btn-neutral"
+                       ngbTooltip="Buscar .cer" (click)="cargarCer()" style="margin-top: 38px;">
+                      <span class="btn-inner--text">Buscar</span>
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="row" [hidden]="true">
+                <div class="col-12">
+                  <input type="file" name="cer" id="fileInputCer" (change)="capturarFileCer($event)" #fileInputCer accept=".cer" style="display: none;">
+                </div>
+              </div>
+            </div>
+
+          </form>
+
+          <hr class="my-4" />
+          <div class="pl-lg-4">
+            <div class="row">
+
+              <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" [(ngModel)]="flag_descuento" name="flag_descuento" autocomplete="off" (click)="toggleDescuentosSelection()">
+                  <label class="form-check-label" for="flag_descuento">Activar descuentos</label>
+                </div>
+              </div>
+
+              <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" [(ngModel)]="flag_retencion" name="flag_retencion" autocomplete="off" (click)="toggleRetencionesSelection()">
+                  <label class="form-check-label" for="flag_retencion">Activar retenciones</label>
+                </div>
+              </div>
+
+              <br><br>
+              <div class="col-12">
+                <strong style="color: red;">Nota: Para facturar a público en general debes tener desactivadas las retenciones</strong>
+              </div>
+
+            </div>
+          </div>
+
+          <hr class="my-4"  [hidden]="false"/>
+          <div class="pl-lg-4" [hidden]="false">
+            <div class="row">
+
+              <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" [(ngModel)]="flag_producto" name="flag_producto" autocomplete="off" (click)="toggleProductoSelection()">
+                  <label class="form-check-label" for="flag_producto">Activar producto por defecto</label>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+
+          
+
+          <br>
+          <hr class="my-4" />
+          <div class="pl-lg-4">
+            <div class="row">
+              <div class="col-12 text-center">
+                <a class="btn btn-primary" (click)="guardar()" style="width: 80%;">Aceptar</a>
+              </div>
+              
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<ng-template #modalProducto let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">
+      Configurar producto
+    </h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click');setFlagProductoOff()">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    
+    <form autocomplete="off" [formGroup]="myFormProducto">
+    <div class="row">
+
+      <div class="col-12">
+        <div class="form-group">
+          <label class="form-control-label" for="input-prodCompuesto">Clave de Producto o Servicio</label>
+          <input type="text" class="form-control" id="prodCompuesto" placeholder="Clave de Producto o Servicio" formControlName="prodCompuesto" [class.control-invalid]="prodCompuestoNoValido" (blur)="blurProdCompuesto()" >
+          <small *ngIf="prodCompuestoNoValido" class="text-invalid">
+            Requerido (3-100)
+          </small>
+        </div>
+      </div>
+
+      <div class="col-12" *ngIf="catalogoClaveProdServ.length > 0" style="margin-top: -16px;">      
+        <ul style="height: 150px !important; overflow-x: scroll;">
+          <li > -- Selecciona una opción -- </li>
+          <li *ngFor="let item of catalogoClaveProdServ"
+           style="cursor: pointer; margin-top: 5px;"
+           (click)="changeSetclaveprodserv(item.id)">
+            {{item.id}}-{{item.texto}}
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="row">
+
+      <div class="col-12">
+        <div class="form-group">
+          <label class="form-control-label" for="input-unidadCompuesto">Clave de Unidad</label>
+          <input type="text" class="form-control" id="unidadCompuesto" placeholder="Clave de Unidad" formControlName="unidadCompuesto" [class.control-invalid]="unidadCompuestoNoValido" (blur)="blurUnidadCompuesto()">
+          <small *ngIf="unidadCompuestoNoValido" class="text-invalid">
+            Requerido (3-50)
+          </small>
+        </div>
+      </div>
+
+      <div class="col-12" *ngIf="catalogoClaveUnidad.length > 0" style="margin-top: -16px;">      
+        <ul style="height: 150px !important; overflow-x: scroll;">
+          <li > -- Selecciona una opción -- </li>
+          <li *ngFor="let item of catalogoClaveUnidad"
+           style="cursor: pointer;"
+           (click)="changeSetClaveMedida(item.id)">
+            {{item.id}}-{{item.texto}}
+          </li>
+        </ul>
+      </div>
+
+    </div>
+    </form>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-sm btn-info" (click)="modal.close('Save click');setFlagProductoOff()">Atrás</button>
+    <button type="button" class="btn btn-sm btn-primary" (click)="guardarProducto()">Configurar</button>
+  </div>
+</ng-template>
+

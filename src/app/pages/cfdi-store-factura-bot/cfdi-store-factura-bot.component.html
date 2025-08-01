@@ -1,0 +1,603 @@
+<div class="header py-7 py-lg-7" #gradiente>
+  <div class="container">
+    <div class="header-body text-center mb-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-6">
+          <h1 class="text-white">Bienvenido {{empresa}}!</h1>
+          <!-- <p class="text-lead text-light">Use these awesome forms to login or create new account in your project for free.</p> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="separator separator-bottom separator-skew zindex-100">
+    <svg x="0" y="0" viewBox="0 0 2560 100" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+      <polygon class="fill-default" points="2560 0 2560 100 0 100"></polygon>
+    </svg>
+  </div>
+</div>
+<!-- Page content -->
+<div class="container mt--8 ">
+  <div [hidden]="factura_id" class="row justify-content-center">
+    <div class="col-md-12">
+      <div class="card bg-secondary shadow border-0">
+        <!-- <div class="card-header bg-transparent pb-5">
+          <div class="text-muted text-center mt-2 mb-3"><small>Sign in with</small></div>
+          <div class="btn-wrapper text-center">
+            <a href="javascript:void(0)" class="btn btn-neutral btn-icon">
+              <span class="btn-inner--icon"><img src="../assets/img/icons/common/github.svg"></span>
+              <span class="btn-inner--text">Github</span>
+            </a>
+            <a href="javascript:void(0)" class="btn btn-neutral btn-icon">
+              <span class="btn-inner--icon"><img src="../assets/img/icons/common/google.svg"></span>
+              <span class="btn-inner--text">Google</span>
+            </a>
+          </div>
+        </div> -->
+        <div class="card-body">
+          
+          
+          <form autocomplete="off" [formGroup]="myForm" >
+
+            <h6 class="heading-small text-muted mb-2">Comprobante</h6>
+            <hr class="my-4" />
+            <div class="pl-lg-4">
+              <div class="row">
+
+                <div class="col-xl-2 col-lg-2 col-md-4 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-Tipo">Tipo</label>
+                    <select class="form-control" id="input-Tipo" formControlName="Tipo">
+                      <option [value]="2">Más Iva</option>
+                      <option [value]="1">Neta</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="col-xl-5 col-lg-5 col-md-4 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-FormaPago">Forma de Pago</label>
+                    <select class="form-control" id="input-FormaPago" formControlName="FormaPago" [class.is-invalid]="FormaPagoNoValido">
+                      <option disabled selected>Seleccione</option>
+                      <option *ngFor="let item of catalogoFormaPago" [value]="item.id">{{item.texto}}</option>
+                    </select>
+                    <small *ngIf="FormaPagoNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-xl-5 col-lg-5 col-md-4 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-MetodoPago">Método de Pago</label>
+                    <select class="form-control" id="input-MetodoPago" formControlName="MetodoPago" [class.is-invalid]="MetodoPagoNoValido">
+                      <option disabled selected>Seleccione</option>
+                      <option *ngFor="let item of catalogoMetodoPago" [value]="item.id_aux">{{item.texto}}</option>
+                    </select>
+                    <small *ngIf="MetodoPagoNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <h6 class="heading-small text-muted mb-2">Receptor</h6>
+            <hr class="my-4" />
+            <div class="pl-lg-4"> 
+
+              <div class="row">
+
+                <div class="col-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-clientes">Libreta de Clientes</label>
+                    <select class="form-control" id="input-clientes" (change)="changeSetReceptor($event.target.value)">
+                      <option disabled selected>Seleccione</option>
+                      <option *ngFor="let cliente of clientes_all" [value]="cliente.id">{{cliente.Rfc}} - {{cliente.Nombre}}</option>
+                    </select>
+                  </div>
+                </div>
+                
+              </div>             
+              
+              <div class="row">
+
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+
+                  <div class="row">
+
+                    <div class="col-12">
+                      <div class="form-group">
+                        <label class="form-control-label" for="input-Rfc">Rfc</label>
+                        <input type="text" id="input-Rfc" class="form-control" placeholder="Rfc" formControlName="Rfc" [class.is-invalid]="RfcNoValido" (keyup)="rfcKeyup()" (blur)="blurRfc()">
+                        <small *ngIf="RfcNoValido" class="text-danger">
+                          12 pos. personas morales y 13 pos. personas físicas
+                        </small>
+                      </div>
+                    </div>
+
+                    <div class="col-12" *ngIf="clientes.length > 0 && !myForm.value.rfc_valid" style="margin-top: -16px;">      
+                      <ul style="height: 150px !important; overflow-x: scroll;">
+                        <li > -- Selecciona un Rfc -- </li>
+                        <li *ngFor="let item of clientes"
+                         style="cursor: pointer; margin-top: 5px;"
+                         (click)="changeSetRfc(item.id)">
+                          {{item.Rfc}}
+                        </li>
+                      </ul>
+                    </div>
+
+                  </div>
+
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+
+                  <div class="row">
+
+                    <div class="col-12">
+                      <div class="form-group">
+                        <label class="form-control-label" for="input-Nombre">Razón Social</label>
+                        <input type="text" id="input-Nombre" class="form-control" placeholder="Razón Social" formControlName="Nombre" [class.is-invalid]="NombreNoValido" (keyup)="razonSocialKeyup()">
+                        <small *ngIf="NombreNoValido" class="text-danger">
+                          Campo requerido
+                        </small>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="row">
+
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-RegimenFiscalReceptor">Régimen Fiscal</label>
+                    <select class="form-control" id="input-RegimenFiscalReceptor" formControlName="RegimenFiscalReceptor" [class.is-invalid]="RegimenFiscalReceptorNoValido">
+                      <option disabled selected>Seleccione</option>
+                      <option *ngFor="let regimen of catalogoRegimenFiscal" [value]="regimen.id">{{regimen.texto}}</option>
+                    </select>
+                    <small *ngIf="RegimenFiscalReceptorNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-DomicilioFiscalReceptor">Código Postal</label>
+                    <input type="text" id="input-DomicilioFiscalReceptor" class="form-control" placeholder="Código Postal" formControlName="DomicilioFiscalReceptor" [class.is-invalid]="DomicilioFiscalReceptorNoValido">
+                    <small *ngIf="DomicilioFiscalReceptorNoValido" class="text-danger">
+                      Campo requerido (5 dígitos)
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-UsoCFDI">Uso de la Factura</label>
+                    <select class="form-control" id="input-UsoCFDI" formControlName="UsoCFDI" [class.is-invalid]="UsoCFDINoValido">
+                      <option disabled selected>Seleccione</option>
+                      <option *ngFor="let usoCfdi of catalogoUsoCfdi" [value]="usoCfdi.id_aux">{{usoCfdi.texto}}</option>
+                    </select>
+                    <small *ngIf="UsoCFDINoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-Email">Email</label>
+                    <input type="text" id="input-Email" class="form-control" placeholder="Email" formControlName="Email" [class.is-invalid]="EmailNoValido">
+                    <small *ngIf="EmailNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="row">           
+                <div class="demo-radio col-12">
+
+                  <div class="form-check" [hidden]="!myForm.value.flag_actualizar">
+                    <input class="form-check-input" type="radio" id="actualizarCliente" name="radios_cliente" value="1" formControlName="radios_cliente">
+                    <label class="form-check-label" for="actualizarCliente">Actualizar cliente</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" id="guardarComoNuevoCliente" name="radios_cliente" value="2" formControlName="radios_cliente">
+                    <label class="form-check-label" for="guardarComoNuevoCliente">Guardar como nuevo cliente</label>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          
+
+            <br>
+            <h6 class="heading-small text-muted mb-2" [hidden]="flag_publico">Retenciones</h6>
+            <hr class="my-4"  [hidden]="flag_publico"/>
+            <div class="pl-lg-4" [hidden]="flag_publico">
+
+              <div class="row">
+
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                  <div class="form-check">
+                    <input type="checkbox" class="form-check-input" formControlName="flag_retenciones" name="flag_retenciones" autocomplete="off" (click)="toggleRetencionesSelection()">
+                    <label class="form-check-label" for="flag_retenciones">Activar retenciones</label>
+                  </div>
+                </div>
+
+              </div>
+
+              <br>
+              <div class="row" [hidden]="!myForm.value.flag_retenciones">
+                
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-TasaIva">Tasa de Retención de IVA</label>
+                    <input type="number" id="input-TasaIva" class="form-control" placeholder="Tasa de Retención de IVA" formControlName="TasaIva"  min="0">
+                  </div>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-TasaIsr">Tasa de Retención de ISR</label>
+                    <input type="number" id="input-TasaIsr" class="form-control" placeholder="Tasa de Retención de ISR" formControlName="TasaIsr"  min="0">
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </form>
+
+          <br>
+          <h6 class="heading-small text-muted mb-2">Productos o Servicios</h6>
+          <hr class="my-4" />
+          <div class="pl-lg-4">
+
+            <div class="row">
+              <div class="col-12 text-left">
+                <a href="javascript:void(0)" class="mt-1 btn btn-sm btn-neutral btn-icon"
+                  (click)="newConcepto()" ngbTooltip="Nuevo Concepto">
+                  <!-- <span class="btn-inner--icon"><i class="fas fa-arrow-left"></i></span> -->
+                  <span class="btn-inner--text">Nuevo</span>
+                </a>
+              </div>
+            </div>
+
+            <form autocomplete="off" [formGroup]="myFormConcepto" [hidden]="!flag_new_concepto">
+              <br>
+              <div class="row">
+
+                <div class="col-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-Descripcion">Descripción</label>
+                    <input type="text" id="input-Descripcion" class="form-control" placeholder="Descripción" formControlName="Descripcion" [class.is-invalid]="DescripcionNoValido">
+                    <small *ngIf="DescripcionNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+
+              </div>
+
+              
+              <div class="row">
+
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+
+                  <div class="row">
+
+                    <div class="col-12">
+                      <div class="form-group">
+                        <label class="form-control-label" for="input-prodCompuesto">Producto o Servicio</label>
+                        <input type="text" id="input-prodCompuesto" class="form-control" placeholder="Producto o Servicio" formControlName="prodCompuesto" [class.is-invalid]="prodCompuestoNoValido" (blur)="blurProdCompuesto()">
+                        <small *ngIf="prodCompuestoNoValido" class="text-danger">
+                          Campo requerido
+                        </small>
+                      </div>
+                    </div>
+
+                    <div class="col-12" *ngIf="catalogoClaveProdServ.length > 0" style="margin-top: -16px;">      
+                      <ul style="height: 150px !important; overflow-x: scroll;">
+                        <li > -- Selecciona una opción -- </li>
+                        <li *ngFor="let item of catalogoClaveProdServ"
+                         style="cursor: pointer; margin-top: 5px;"
+                         (click)="changeSetclaveprodserv(item.id)">
+                          {{item.id}}-{{item.texto}}
+                        </li>
+                      </ul>
+                    </div>
+
+                  </div>
+
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+
+                  <div class="row">
+
+                    <div class="col-12">
+                      <div class="form-group">
+                        <label class="form-control-label" for="input-unidadCompuesto">Unidad de Medida</label>
+                        <input type="text" class="form-control" id="input-unidadCompuesto" placeholder="Unidad de Medida" formControlName="unidadCompuesto" [class.is-invalid]="unidadCompuestoNoValido" (blur)="blurUnidadCompuesto()">
+                        <small *ngIf="unidadCompuestoNoValido" class="text-danger">
+                          Campo requerido
+                        </small>
+                      </div>
+                    </div>
+
+                    <div class="col-12" *ngIf="catalogoClaveUnidad.length > 0" style="margin-top: -16px;">      
+                      <ul style="height: 150px !important; overflow-x: scroll;">
+                        <li > -- Selecciona una opción -- </li>
+                        <li *ngFor="let item of catalogoClaveUnidad"
+                         style="cursor: pointer;"
+                         (click)="changeSetClaveMedida(item.id)">
+                          {{item.id}}-{{item.texto}}
+                        </li>
+                      </ul>
+                    </div>
+
+                  </div>
+                  
+                </div>
+
+              </div>
+
+              <div class="row">
+
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-Cantidad">Cantidad</label>
+                    <input type="number" id="input-Cantidad" class="form-control" placeholder="Cantidad" formControlName="Cantidad" [class.is-invalid]="CantidadNoValido" min="0">
+                    <small *ngIf="CantidadNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-ValorUnitario">Valor Unitario</label>
+                    <input type="number" id="input-ValorUnitario" class="form-control" placeholder="Valor Unitario" formControlName="ValorUnitario" [class.is-invalid]="ValorUnitarioNoValido" min="0">
+                    <small *ngIf="ValorUnitarioNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="row">
+
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-Importe">Importe</label>
+                    <input type="number" id="input-Importe" class="form-control" placeholder="Importe" formControlName="Importe" [class.is-invalid]="ImporteNoValido" min="0">
+                    <small *ngIf="ImporteNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-Descuento">Descuento</label>
+                    <input type="number" id="input-Descuento" class="form-control" placeholder="Descuento" formControlName="Descuento" min="0">
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="row">
+                <div class="col-12 text-right">
+                  <a *ngIf="flag_edit_concepto || conceptos.length > 0" href="javascript:void(0)" class="mt-1 btn btn-sm btn-neutral btn-icon"
+                    (click)="cancelarConcepto()" ngbTooltip="Cancelar">
+                    <!-- <span class="btn-inner--icon"><i class="fas fa-arrow-left"></i></span> -->
+                    <span class="btn-inner--text">Cancelar</span>
+                  </a>
+                  <a href="javascript:void(0)" class="mt-1 btn btn-sm btn-neutral btn-icon"
+                    (click)="agregarConcepto()" ngbTooltip="Agregar Concepto">
+                    <!-- <span class="btn-inner--icon"><i class="fas fa-arrow-left"></i></span> -->
+                    <span class="btn-inner--text">Agregar</span>
+                  </a>
+                </div>
+              </div>
+
+            </form>
+
+            <br>
+            <div class="row" [hidden]="conceptos.length == 0 || flag_new_concepto">
+              <div class="col-12">
+                <div class="table-responsive table-responsive-sm">
+                  <table class="table table-bordered table-sm">
+                    <thead>
+                      <tr>
+                        <th><strong>Descripción</strong></th>
+                        <th><strong>Prod o Serv</strong></th>
+                        <th><strong>Unidad</strong></th>
+                        <th><strong>Cantidad</strong></th>
+                        <th><strong>Valor unitario</strong></th>
+                        <th><strong>Importe</strong></th>
+                        <th><strong>Descuento</strong></th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <ng-container *ngFor="let item of conceptos; index as i">
+                        <tr>
+                          <td class="table-c-m text-center">{{ item.Descripcion }}</td>
+                          <td class="table-c-m text-center">{{ item.textoProd }}</td>
+                          <td class="table-c-m text-center">{{ item.Unidad }}</td>
+                          <td class="table-c-m text-center">{{ item.Cantidad | number: '1.2-2' }}</td>
+                          <td class="table-c-m text-center">{{ item.ValorUnitario | number: '1.2-2' }}</td>
+                          <td class="table-c-m text-center">{{ item.Importe | number: '1.2-2' }}</td>
+                          <td class="table-c-m text-center">{{ item.Descuento | number: '1.2-2' }}</td>
+                          <td class="table-c-m text-center">
+                            <a href="javascript:void(0)" class="mt-1 btn btn-sm btn-neutral btn-icon"
+                              (click)="editarConcepto(i,item)" ngbTooltip="Editar">
+                              <span class="btn-inner--icon"><i class="fas fa-pencil-alt"></i></span>
+                              <!-- <span class="btn-inner--text">Nuevo</span> -->
+                            </a>
+                            <a href="javascript:void(0)" class="mt-1 btn btn-sm btn-neutral btn-icon"
+                              (click)="eliminarConcepto(i,item)" ngbTooltip="Eliminar">
+                              <span class="btn-inner--icon"><i class="fas fa-trash-alt"></i></span>
+                              <!-- <span class="btn-inner--text">Nuevo</span> -->
+                            </a>
+                          </td>
+                        </tr>
+                      </ng-container>
+                      
+                    </tbody>
+                  </table> 
+                </div>
+                
+              </div>
+            </div>
+
+          </div>
+
+          <br>
+          <h6 class="heading-small text-muted mb-2" [hidden]="conceptos.length == 0 || flag_new_concepto">Totales</h6>
+          <hr class="my-4"  [hidden]="conceptos.length == 0 || flag_new_concepto"/>
+          <div class="pl-lg-4" [hidden]="conceptos.length == 0 || flag_new_concepto">
+
+            <div class="row">
+              <div class="col-12">
+                <div class="table-responsive table-responsive-sm">
+                  <table class="table table-bordered table-sm">
+                    <thead>
+                      <tr>
+                        <th><strong>Subtotal</strong></th>
+                        <th><strong>Descuento</strong></th>
+                        <th><strong>Impuestos Trasladados</strong></th>
+                        <th><strong>Impuestos Retenidos</strong></th>
+                        <th><strong>Total</strong></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <ng-container>
+                        <tr>
+                          <td class="table-c-m text-center">{{ Subtotal | number: '1.2-2' }}</td>
+                          <td class="table-c-m text-center">{{ Descuento | number: '1.2-2' }}</td>
+                          <td class="table-c-m text-center">{{ TotalImpuestosTrasladados | number: '1.2-2' }}</td>
+                          <td class="table-c-m text-center">{{ TotalImpuestosRetenidos | number: '1.2-2' }}</td>
+                          <td class="table-c-m text-center">{{ Total | number: '1.2-2' }}</td>
+                        </tr>
+                      </ng-container>
+                      
+                    </tbody>
+                  </table> 
+                </div>
+                
+              </div>
+            </div>
+
+          </div>
+
+          <br>
+          <hr class="my-4" />
+          <div class="pl-lg-4">
+            <div class="row" [hidden]="conceptos.length == 0 || flag_new_concepto">
+              <div class="col-12 text-center">
+                <a class="btn btn-primary" (click)="guardar()" style="width: 80%;">Timbrar</a>
+              </div>
+              
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div [hidden]="!factura_id" class="row justify-content-center">
+    <div class="col-md-12">
+      <div class="card bg-secondary shadow border-0">
+        
+        <div class="card-body">
+
+          <div class="btn-wrapper text-right">
+            <a href="javascript:void(0)" class="mt-1 btn btn-sm btn-neutral btn-icon"
+              (click)="atras()">
+              <span class="btn-inner--icon"><i class="fas fa-arrow-left"></i></span>
+              <span class="btn-inner--text">Atrás</span>
+            </a>
+          </div>
+
+          <br>
+
+          <h6 class="heading-small text-muted mb-2">Comprobante</h6>
+
+          <div class="table-responsive">
+            <table class="table align-items-center table-flush responsive-table">
+              <thead class="thead-light">
+                <tr>
+                  <th scope="col">Folio</th>
+                  <th scope="col">Serie</th>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Hora</th>
+                  <th scope="col">Rfc receptor</th>
+                  <th scope="col">Nombre receptor</th>
+                  <th scope="col">Total</th>
+                  <th scope="col">PDF</th>
+                  <th scope="col">XML</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of listado">
+                  <td>                  
+                    {{item.Folio}}
+                  </td>
+                  <td>                  
+                    {{item.Serie}}
+                  </td>
+                  <td>
+                    {{item.Fecha | date:'dd/MM/yyyy'}}
+                  </td>
+                  <td>
+                    {{item.Fecha | date:'HH:mm:ss'}}
+                  </td>
+                  <td>                  
+                    {{item.receptor.Rfc}}
+                  </td>
+                  <td style="white-space: normal;
+                    word-break: break-word;">                  
+                    {{item.receptor.Nombre}}
+                  </td>
+                  <td>                  
+                    {{item.Total | number: '1.2-2'}}
+                  </td>
+                  <td>
+                    <a class="btn btn-outline-danger btn-sm" (click)="pdf(item)" ngbTooltip="{{'Descargar PDF'}}"><i class="far fa-file-pdf"></i> PDF</a>
+                  </td>
+                  <td>
+                    <a class="btn btn-outline-success btn-sm" (click)="xml(item)" ngbTooltip="{{'Descargar XML'}}"><i class="far fa-file-code-o"></i> XML</a>
+                  </td>
+                </tr>
+                
+              </tbody>
+            </table>
+          </div>
+
+        </div> 
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+

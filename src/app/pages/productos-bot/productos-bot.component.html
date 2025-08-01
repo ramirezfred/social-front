@@ -1,0 +1,386 @@
+<div class="header py-7 py-lg-7" #gradiente>
+  <div class="container">
+    <div class="header-body text-center mb-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-6">
+          <h1 class="text-white">Productos {{empresa}}</h1>
+          <!-- <p class="text-lead text-light">Use these awesome forms to login or create new account in your project for free.</p> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="separator separator-bottom separator-skew zindex-100">
+    <svg x="0" y="0" viewBox="0 0 2560 100" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+      <polygon class="fill-default" points="2560 0 2560 100 0 100"></polygon>
+    </svg>
+  </div>
+</div>
+<!-- Page content -->
+<div class="container mt--8 ">
+  <div [hidden]="!lista" class="row justify-content-center">
+    <div class="col-md-12">
+      <div class="card bg-secondary shadow border-0">
+        <div class="card-header bg-white border-0">
+          <div class="row align-items-center">
+            <div class="col-8">
+              <h3 class="mb-0">Mis productos</h3>
+            </div>
+            <div class="col-4 text-right">
+              <a class="btn btn-sm btn-primary" (click)="aCrear()">Nuevo</a>
+            </div>
+          </div>
+
+          <!-- <div [hidden]="flag_colores !== null " class="row">
+            <div class="col-12 d-flex align-items-center">
+              <label for="flag_colores" class="mr-2">Incluir Tallas y Colores:</label>
+              <div class="form-group mt-3">
+                <select class="form-control" [(ngModel)]="flag_colores" name="flag_colores" (change)="opcionSelColores()">
+                  <option [value]="0">No</option>
+                  <option [value]="1">Si</option>
+                </select>
+              </div>
+            </div>
+          </div> -->
+            
+          
+        </div>
+        <div class="table-responsive">
+          <table class="table align-items-center table-flush">
+            <thead class="thead-light">
+              <tr>
+                <th scope="col">Imagen</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Status</th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of listado | slice:desde1:hasta1; let i = index">
+                <td>
+                  <img src = "{{item.url}}" alt="" class="img-table" height="50px" width="80px">
+                </td>
+                <td>
+                  {{item.nombre}}
+                </td>
+                <td>                  
+                  <div class="custom-control custom-switch">
+                    <input type="checkbox" class="custom-control-input" [id]="'customSwitch' + i" [(ngModel)]="item.status" (change)="toggleStatus(item)">
+                    <label class="custom-control-label" [for]="'customSwitch' + i"></label>
+                  </div>
+                </td>
+                <td class="text-right">
+                  <a class="btn btn-sm btn-primary" (click)="aEditar(item, i)">Editar</a>
+                  <a class="btn btn-sm btn-primary" (click)="eliminar(item, i)">Eliminar</a>
+                </td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer py-4">
+          <br>
+          <mat-paginator #paginador1 [length]="listado.length" [pageSize]="pageSize1" (page)="cambiarpagina1($event)">
+          </mat-paginator> 
+        </div> 
+
+      </div>
+
+    </div>
+  </div>
+
+  <div [hidden]="lista" class="row justify-content-center">
+    <div class="col-md-12">
+      <div class="card bg-secondary shadow border-0">
+        
+        <div class="card-body">
+
+          <div class="btn-wrapper text-right">
+            <a href="javascript:void(0)" class="mt-1 btn btn-sm btn-neutral btn-icon"
+              (click)="atras()">
+              <span class="btn-inner--icon"><i class="fas fa-arrow-left"></i></span>
+              <span class="btn-inner--text">Atrás</span>
+            </a>
+          </div>
+
+          <form autocomplete="off" [formGroup]="myForm">
+
+            <!-- <h6 class="heading-small text-muted mb-4">Producto</h6> -->
+            <div class="pl-lg-4">
+
+              <div class="row">
+                <div class="col-lg-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-nombre">Nombre</label>
+                    <input type="text" id="input-nombre" class="form-control" placeholder="Nombre" formControlName="nombre" [class.is-invalid]="nombreNoValido">
+                    <small *ngIf="nombreNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+              </div>
+
+              <div [hidden]="flag_colores === 1" class="row">
+                <div class="col-lg-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-precio">Precio</label>
+                    <input type="number" id="input-precio" class="form-control" placeholder="Precio" formControlName="precio" [class.is-invalid]="precioNoValido">
+                    <small *ngIf="precioNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+              </div>
+
+              <div [hidden]="flag_colores === 1 || flag_stock === 0" class="row">
+                <div class="col-lg-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-stock">Stock</label>
+                    <input type="number" id="input-stock" class="form-control" placeholder="Stock" formControlName="stock" [class.is-invalid]="stockNoValido">
+                    <small *ngIf="stockNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-lg-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-descripcion">Descripción</label>
+                    <textarea class="form-control" id="input-descripcion" placeholder="Descripción" formControlName="descripcion" [class.is-invalid]="descripcionNoValido" rows="4"></textarea>
+                    <small *ngIf="descripcionNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            
+          </form>
+
+          <!-- <h6 class="heading-small text-muted mb-4">Colores</h6> -->
+          <hr [hidden]="flag_colores == '0' ">
+          <div [hidden]="flag_colores == '0' " class="row">
+            <div class="col-12" style="text-align:center;margin:0 auto">
+              <strong>Colores</strong>
+            </div>
+          </div>
+          <br [hidden]="flag_colores == '0' ">
+          <div [hidden]="flag_colores == '0' " class="pl-lg-4">
+
+            <div class="row">
+              <div class="col-lg-12 text-right">
+                <a href="javascript:void(0)" class="mb-2 btn btn-sm btn-neutral"
+                  (click)="open2(modalColor);ressetColor()" ngbTooltip="Nuevo color">
+                  <span class="btn-inner--text">Nuevo</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-lg-12">
+                <table class="table table-bordered table-sm">
+                  <thead>
+                    <tr>
+                      <th class="table-c">Color</th>
+                      <th *ngIf="accion === 1" class="table-c">Status</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item of colores; index as i">
+            
+                      <td class="table-c-m">{{item.nombre}}</td>
+                      <td *ngIf="accion === 1" class="table-c-m">
+                        <div class="custom-control custom-switch">
+                          <input type="checkbox" class="custom-control-input" [id]="'customSwitchColor' + i" [(ngModel)]="item.status" (change)="toggleStatusColor(item)">
+                          <label class="custom-control-label" [for]="'customSwitchColor' + i"></label>
+                        </div>
+                      </td>
+                      <td class="table-c-m">
+                        <button type="button" class="btn btn-sm btn-outline-success btn-icon btn-table" (click)="open2(modalColor);editColor(i, item)" ngbTooltip="Editar"><i class="fas fa-edit"></i></button>
+                        <button *ngIf="accion === 0" type="button" class="btn btn-sm btn-outline-danger btn-icon btn-table" (click)="clearColor(i, item)" ngbTooltip="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                      </td>
+                    </tr>
+                    
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div> 
+
+          <hr>
+          <div class="row">
+            <div class="col-12" style="text-align:center;margin:0 auto">
+              <strong>Imagenes</strong>
+            </div>
+          </div>
+          <br>
+
+          <div class="row">
+            <div class="col-xl-5 col-lg-6 col-md-6 col-sm-9" style="display:block; margin:auto">
+
+              <div *ngIf="imgPostBase64" id="carouselExampleControls" class="carousel slide" data-ride="carousel">
+                <div class="carousel-inner">
+                  <div class="carousel-item active">
+                    <img class="d-block w-100" src="{{imgPostBase64}}" alt="Slide">
+                  </div>
+                </div>
+                <a class="carousel-control-prev" role="button" data-slide="prev" ngClass="{'carousel-control-prev':true}" (click)="imagenAnterior()" >
+                  <!-- <span class="carousel-control-prev-icon" aria-hidden="true"
+                    style="width: 35px;height: 35px;"></span>
+                  <span class="sr-only">Previous</span> -->
+                  <span>
+                    <i style="font-size: 40px; 
+                      color: grey;" 
+                      class="fa fa-chevron-left" aria-hidden="true"></i>
+                  </span>
+                </a>
+                <a class="carousel-control-next" role="button" data-slide="next" ngClass="{'carousel-control-next':true}" (click)="imagenSiguiente()">
+                  <!-- <span class="carousel-control-next-icon" aria-hidden="true"
+                    style="width: 35px;height: 35px;"></span>
+                  <span class="sr-only">Next</span> -->
+                  <span>
+                    <i style="font-size: 40px; 
+                      color: grey;"
+                      class="fa fa-chevron-right" aria-hidden="true"></i>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <br>
+          <div class="row">
+            <div class="col-xl-5 col-lg-6 col-md-6 col-sm-9 text-right" style="display:block; margin:auto">
+              
+              <a href="javascript:void(0)" class="mb-2 btn btn-sm btn-neutral"
+                 ngbTooltip="Eliminar imagen" (click)="eliminarImagen()">
+                <span class="btn-inner--text">Eliminar</span>
+              </a>
+              <a href="javascript:void(0)" class="mb-2 btn btn-sm btn-neutral"
+                 ngbTooltip="Nueva imagen" (click)="nuevaImagen()">
+                <span class="btn-inner--text">Nueva</span>
+              </a>
+
+            </div>
+          </div>
+          <div class="row" [hidden]="true">
+            <div class="col-12">
+              
+              <input type="file" name="imagen" id="fileInputSlider" (change)="capturarFile($event)" #fileInputSlider accept="image/*" style="display: none;">
+
+            </div>
+          </div>
+          
+        </div> 
+        <div class="card-footer py-4">
+         
+          <div class="btn-wrapper text-center">
+            <a *ngIf="accion === 0" href="javascript:void(0)" class="mt-1 btn btn-neutral btn-icon" (click)="guardar()">
+              <span class="btn-inner--icon"><i class="far fa-save"></i></span>
+              <span class="btn-inner--text">Guardar</span>
+            </a>
+            <a *ngIf="accion === 1" href="javascript:void(0)" class="mt-1 btn btn-neutral btn-icon" (click)="guardar()">
+              <span class="btn-inner--icon"><i class="fas fa-edit"></i></span>
+              <span class="btn-inner--text">Editar</span>
+            </a>
+          </div> 
+           
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+  
+</div>
+
+<ng-template #modalColor let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">
+      Color
+    </h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click');ressetColor()">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    
+    <div class="row">
+      <div class="col-12">
+        <div class="form-group">
+          <label for="nombreColor">Nombre</label>
+          <input type="text" class="form-control" id="nombreColor" placeholder="" [(ngModel)]="color.nombre" maxlength="255">
+        </div>
+      </div>
+    </div>
+
+    <hr>
+    <div class="row">
+      <div class="col-12" style="text-align:center;margin:0 auto">
+        <strong>Tipos</strong>
+      </div>
+    </div>
+    <br>
+    
+    <div class="row">
+      <div class="col-xl-5 col-lg-5 col-md-6 col-sm-6">
+        <div class="form-group">
+          <label for="nombreItem">Nombre</label>
+          <input type="text" class="form-control" id="nombreItem" placeholder="" [(ngModel)]="tipo.nombre" maxlength="255">
+        </div>
+      </div>
+      <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+        <div class="form-group">
+          <label for="precio">Precio <small>$</small></label>
+          <input type="number" class="form-control" id="precio"  [(ngModel)]="tipo.precio" min="0">
+        </div>
+      </div>
+      <div class="col-xl-2 col-lg-2 col-md-6 col-sm-6">
+        <div class="form-group">
+          <label for="stock">Stock</label>
+          <input type="number" class="form-control" id="stock"  [(ngModel)]="tipo.stock" min="0">
+        </div>
+      </div>
+      <div class="col-xl-2 col-lg-2 col-md-6 col-sm-6">
+        <button style="margin-top: 30px" type="button" class="btn btn-outline-success" (click)="agregarTipo()" ngbTooltip="Agregar Item">+</button>
+      </div>
+    </div>
+    <br>
+
+    <div class="row">
+      <div class="col-sm-12">
+        <table class="table table-bordered table-sm">
+          <thead>
+            <tr>
+              <th class="table-c">Nombre</th>
+              <th class="table-c">Precio <small>$</small></th>
+              <th class="table-c">Stock</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of color.tipos; index as i">
+              <td class="table-c-m">{{item.nombre}}</td>
+              <td class="table-c-m">{{item.precio}}</td>
+              <td class="table-c-m">{{item.stock}}</td>
+              <td class="table-c-m">
+                <button style="display: inline-block;" type="button" class="btn btn-sm btn-outline-success btn-icon btn-table" (click)="editTipo(i, item)" ngbTooltip="Editar"><i class="fas fa-edit"></i></button>
+                <button style="display: inline-block;" type="button" class="btn btn-sm btn-outline-danger btn-icon btn-table" (click)="clearTipo(i, item)" ngbTooltip="Eliminar"><i class="fas fa-trash-alt"></i></button>
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-sm btn-info" (click)="modal.close('Save click');ressetColor()" #btnAtras id="btnAtras">Atrás</button>
+    <button type="button" class="btn btn-sm btn-primary" (click)="agregarColor()">Aceptar</button>
+  </div>
+</ng-template>
+

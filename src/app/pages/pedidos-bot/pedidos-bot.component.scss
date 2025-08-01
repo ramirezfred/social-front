@@ -1,0 +1,120 @@
+.img-table{
+    border-radius: 4px;
+    object-fit: cover;
+}
+.table-c{
+    text-align: center;
+}
+.table-c-m{
+    text-align: center; vertical-align:middle;
+}
+
+.fecha{
+  //color: #296a5c;
+  background-color: #c7bebe;
+  background-image: none;
+  border-color: #c7bebe;
+  border-width: 1px;
+}
+
+/*
+  Max width before this PARTICULAR table gets nasty. This query will take effect for any screen smaller than 760px and also iPads specifically.
+  */
+  @media
+    only screen 
+    and (max-width: 760px), (min-device-width: 768px) 
+    and (max-device-width: 1024px)  {
+
+    .responsive-table{
+
+      /* Force table to not be like tables anymore */
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      /* Hide table headers (but not display: none;, for accessibility) */
+      thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+      }
+
+      tr {
+        margin: 0 0 1rem 0;
+      }
+        
+      tr:nth-child(odd) {
+        background: #ccc;
+      }
+      
+      td {
+        /* Behave  like a "row" */
+        border: none;
+        border-bottom: 1px solid #eee;
+        position: relative;
+        padding-left: 10%;
+      }
+
+      td:before {
+        /* Now like a table header */
+        position: absolute;
+        /* Top/left values mimic padding */
+        top: 0;
+        left: 6px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+      }
+
+      /*
+      Label the data
+      You could also use a data-* attribute and content for this. That way "bloats" the HTML, this way means you need to keep HTML and CSS in sync. Lea Verou has a clever way to handle with text-shadow.
+      */
+      td:nth-of-type(1):before { content: ""; }
+      td:nth-of-type(2):before { content: ""; }
+      td:nth-of-type(3):before { content: ""; }
+      td:nth-of-type(4):before { content: ""; }
+      td:nth-of-type(5):before { content: ""; }
+      td:nth-of-type(6):before { content: ""; }
+
+    }
+  }
+
+/* Estilos para dispositivos móviles */
+@media only screen and (max-width: 768px) {
+
+  .movil {
+    padding: 1px;
+  }
+
+  /* Reduce el tamaño de fuente en la tabla */
+  .table-sm {
+    font-size: 6px; /* Ajusta según tus necesidades */
+     overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* Optimización de desplazamiento en iOS */
+  }
+
+  /* Ajusta el ancho de las etiquetas de las celdas */
+  .table-sm td::before,
+  .table-sm th::before {
+    width: 10%; /* Ajusta según tus necesidades */
+    padding-right: 2px; /* Ajusta según tus necesidades */
+  }
+
+  /* Reduce los espacios de relleno en las celdas */
+  .table-sm td,
+  .table-sm th {
+    padding: 2px 4px; /* Ajusta según tus necesidades */
+  }
+
+  /* Ajusta los márgenes de las filas para ahorrar espacio vertical */
+  .table-sm tr {
+    margin-bottom: 5px; /* Ajusta según tus necesidades */
+  }
+
+  /* Elimina los márgenes externos de la tabla */
+  .table-sm {
+    margin: 0; /* Elimina los márgenes externos */
+  }
+
+}

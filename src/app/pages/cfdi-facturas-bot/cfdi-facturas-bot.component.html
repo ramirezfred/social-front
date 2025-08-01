@@ -1,0 +1,650 @@
+<div class="header py-7 py-lg-7" #gradiente>
+  <div class="container">
+    <div class="header-body text-center mb-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-6">
+          <h1 class="text-white">Facturas {{empresa}}</h1>
+          <!-- <p class="text-lead text-light">Use these awesome forms to login or create new account in your project for free.</p> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="separator separator-bottom separator-skew zindex-100">
+    <svg x="0" y="0" viewBox="0 0 2560 100" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+      <polygon class="fill-default" points="2560 0 2560 100 0 100"></polygon>
+    </svg>
+  </div>
+</div>
+<!-- Page content -->
+<div class="container mt--8 movil">
+  <div [hidden]="!lista" class="row justify-content-center">
+    <div class="col-12">
+      
+
+      <nav>
+        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+          <a [ngClass]="{'nav-item nav-link active': selectedTab1, 'nav-item nav-link': !selectedTab1}"
+            [ngStyle]="{'background': selectedTab1 ? '#a6b7cb' : '#b8cadf' }"
+            style="cursor: pointer;" 
+            id="nav-tab1" data-toggle="tab" role="tab" aria-controls="nav-1" aria-selected="true" (click)="selectTab(1)">
+            <strong><i class="fa fa-angle-right"></i> Emitidas</strong>
+          </a>
+          <a [ngClass]="{'nav-item nav-link active': selectedTab2, 'nav-item nav-link': !selectedTab2}"
+            [ngStyle]="{'background': selectedTab2 ? '#a6b7cb' : '#b8cadf' }"
+            style="cursor: pointer;" 
+            id="nav-tab2" data-toggle="tab" role="tab" aria-controls="nav-2" aria-selected="false" (click)="selectTab(2)">
+            <strong><i class="fa fa-angle-right"></i> Canceladas</strong>
+          </a>
+        </div>
+      </nav>
+      <div class="tab-content" id="nav-tabContent">
+        <div [ngClass]="{'tab-pane fade show active': selectedTab1, 'tab-pane fade': !selectedTab1}" id="nav-1" role="tabpanel" aria-labelledby="nav-tab1">
+
+          <div class="card bg-secondary shadow border-0">
+            <div class="card-header bg-white border-0">
+              <div class="row align-items-center">
+                <div class="col-md-6 ml-auto">
+                  <div class="container">
+                    <div class="row">
+                      <div class="col-md-4">
+                        <label for="monthSelector">Mes:</label>
+                        <select class="form-control" id="monthSelector" [(ngModel)]="selectedMonth">
+                          <option *ngFor="let month of months" [value]="month.value">{{ month.name }}</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label for="yearSelector">Año:</label>
+                        <select class="form-control" id="yearSelector" [(ngModel)]="selectedYear">
+                          <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <button style="margin-top: 32px;" class="btn btn-primary" (click)="getEmitidas()">Buscar</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>        
+            </div>
+            <div class="table-responsive">
+              <table class="table align-items-center table-flush responsive-table">
+                <thead class="thead-light">
+                  <tr>
+                    <th scope="col">Folio</th>
+                    <th scope="col">Serie</th>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Hora</th>
+                    <th scope="col">Rfc receptor</th>
+                    <th scope="col">Nombre receptor</th>
+                    <th scope="col">Total</th>
+                    <th scope="col">PDF</th>
+                    <th scope="col">XML</th>
+                    <th scope="col"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of listado | slice:desde1:hasta1; let i = index">
+                    <td>                  
+                      {{item.Folio}}
+                    </td>
+                    <td>                  
+                      {{item.Serie}}
+                    </td>
+                    <td>
+                      {{item.Fecha | date:'dd/MM/yyyy'}}
+                    </td>
+                    <td>
+                      {{item.Fecha | date:'HH:mm:ss'}}
+                    </td>
+                    <td>                  
+                      {{item.receptor.Rfc}}
+                    </td>
+                    <td style="white-space: normal;
+                      word-break: break-word;">                  
+                      {{item.receptor.Nombre}}
+                    </td>
+                    <td>                  
+                      {{item.Total | number: '1.2-2'}}
+                    </td>
+                    <td>
+                      <a class="btn btn-outline-danger btn-sm" (click)="pdf(item)" ngbTooltip="{{'Descargar PDF'}}"><i class="far fa-file-pdf"></i> PDF</a>
+                    </td>
+                    <td>
+                      <a class="btn btn-outline-success btn-sm" (click)="xml(item)" ngbTooltip="{{'Descargar XML'}}"><i class="far fa-file-code-o"></i> XML</a>
+                    </td>
+                    <td class="text-right">
+                      <a class="btn btn-sm btn-primary" (click)="ver(item, i)">Ver</a>
+                      <a class="btn btn-sm btn-primary" (click)="aCancelar(item, i, modalCancelar)">Cancelar</a>
+                    </td>
+                  </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            <div class="card-footer py-4">
+              <br>
+              <mat-paginator #paginador1 [length]="listado.length" [pageSize]="pageSize1" (page)="cambiarpagina1($event)">
+              </mat-paginator> 
+            </div> 
+
+          </div>
+
+        </div>
+        <div [ngClass]="{'tab-pane fade show active': selectedTab2, 'tab-pane fade': !selectedTab2}" id="nav-2" role="tabpanel" aria-labelledby="nav-tab2">
+
+          <div class="card bg-secondary shadow border-0">
+            <div class="card-header bg-white border-0">
+              <div class="row align-items-center">
+                <div class="col-md-6 ml-auto">
+                  <div class="container">
+                    <div class="row">
+                      <div class="col-md-4">
+                        <label for="monthSelector">Mes:</label>
+                        <select class="form-control" id="monthSelector" [(ngModel)]="selectedMonth2">
+                          <option *ngFor="let month of months" [value]="month.value">{{ month.name }}</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label for="yearSelector">Año:</label>
+                        <select class="form-control" id="yearSelector" [(ngModel)]="selectedYear2">
+                          <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <button style="margin-top: 32px;" class="btn btn-primary" (click)="getCanceladas()">Buscar</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>        
+            </div>
+            <div class="table-responsive">
+              <table class="table align-items-center table-flush responsive-table">
+                <thead class="thead-light">
+                  <tr>
+                    <th scope="col">Folio</th>
+                    <th scope="col">Serie</th>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Hora</th>
+                    <th scope="col">Rfc receptor</th>
+                    <th scope="col">Nombre receptor</th>
+                    <th scope="col">Total</th>
+                    <th scope="col">PDF</th>
+                    <th scope="col">XML</th>
+                    <th scope="col"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of listado2 | slice:desde2:hasta2; let i = index">
+                    <td>                  
+                      {{item.Folio}}
+                    </td>
+                    <td>                  
+                      {{item.Serie}}
+                    </td>
+                    <td>
+                      {{item.Fecha | date:'dd/MM/yyyy'}}
+                    </td>
+                    <td>
+                      {{item.Fecha | date:'HH:mm:ss'}}
+                    </td>
+                    <td>                  
+                      {{item.receptor.Rfc}}
+                    </td>
+                    <td style="white-space: normal;
+                      word-break: break-word;">                  
+                      {{item.receptor.Nombre}}
+                    </td>
+                    <td>                  
+                      {{item.Total | number: '1.2-2'}}
+                    </td>
+                    <td>
+                      <a class="btn btn-outline-danger btn-sm" (click)="pdf(item)" ngbTooltip="{{'Descargar PDF'}}"><i class="far fa-file-pdf"></i> PDF</a>
+                    </td>
+                    <td>
+                      <a class="btn btn-outline-success btn-sm" (click)="xml(item)" ngbTooltip="{{'Descargar XML'}}"><i class="far fa-file-code-o"></i> XML</a>
+                    </td>
+                    <td class="text-right">
+                      <a class="btn btn-sm btn-primary" (click)="ver(item, i)">Ver</a>
+                    </td>
+                  </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            <div class="card-footer py-4">
+              <br>
+              <mat-paginator #paginador2 [length]="listado2.length" [pageSize]="pageSize2" (page)="cambiarpagina2($event)">
+              </mat-paginator> 
+            </div> 
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div [hidden]="lista" class="row justify-content-center">
+    <div class="col-md-12">
+      <div class="card bg-secondary shadow border-0 movil">
+        
+        <div class="card-body movil">
+
+          <div class="btn-wrapper text-right">
+            <a href="javascript:void(0)" class="mt-1 btn btn-sm btn-neutral btn-icon"
+              (click)="atras()">
+              <span class="btn-inner--icon"><i class="fas fa-arrow-left"></i></span>
+              <span class="btn-inner--text">Atrás</span>
+            </a>
+          </div>
+
+          <h6 class="heading-small text-muted mb-2">Detalles</h6>
+          
+
+          <div class="d-none d-sm-none d-md-block">
+
+            <div class="pl-md-4">
+              <div class="row">
+                <div class="col-6">
+                  <p><strong>RFC emisor:</strong> {{emisor.Rfc}}</p>
+                </div>
+              
+                <div class="col-6">
+                  <p><strong>Folio:</strong> {{factura.Folio}}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pl-md-4">
+              <div class="row">
+                <div class="col-6">
+                  <p><strong>Nombre emisor:</strong> {{emisor.RazonSocial}}</p>
+                </div>
+              
+                <div class="col-6">
+                  <p><strong>No. de serie:</strong> {{factura.Serie}}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pl-md-4">
+              <div class="row">
+                <div class="col-6">
+                  <p><strong>RFC receptor:</strong> {{factura.receptor.Rfc}}</p>
+                </div>
+              
+                <div class="col-6">
+                  <p><strong>Cod. postal, fecha y hora de emisión:</strong> {{emisor.CP}} {{factura.Fecha}}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pl-md-4">
+              <div class="row">
+                <div class="col-6">
+                  <p><strong>Nombre receptor:</strong> {{factura.receptor.Nombre}}</p>
+                </div>
+              
+                <div class="col-6">
+                  <p><strong>Efecto de comprobante:</strong> Ingreso</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pl-md-4">
+              <div class="row">
+                <div class="col-6">
+                  <p><strong>Cod. postal receptor:</strong> {{factura.receptor.DomicilioFiscalReceptor}}</p>
+                </div>
+              
+                <div class="col-6">
+                  <p><strong>Régimen fiscal:</strong> {{emisor.mi_regimen_fiscal.texto}}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pl-md-4">
+              <div class="row">
+                <div class="col-6">
+                  <p><strong>Régimen fiscal receptor:</strong> {{factura.receptor.mi_regimen_fiscal.texto}}</p>
+                </div>
+              
+                <div class="col-6">
+                  <p><strong>Exportación:</strong> No aplica</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pl-md-4">
+              <div class="row">
+                <div class="col-6">
+                  <p><strong>Uso CFDI:</strong> {{factura.receptor.mi_uso_cfdi.texto}}</p>
+                </div>
+              
+              </div>
+            </div>
+
+          </div>
+
+          <div class="d-block d-sm-block d-md-none">
+
+            <div class="pl-md-4">
+              <div class="row">
+                <div class="col-12">
+                  <p><strong>Folio:</strong> {{factura.Folio}}</p>
+                </div>
+
+                <div class="col-12">
+                  <p><strong>No. de serie:</strong> {{factura.Serie}}</p>
+                </div>
+
+                <div class="col-12">
+                  <p><strong>Cod. postal, fecha y hora de emisión:</strong> {{emisor.CP}} {{factura.Fecha}}</p>
+                </div>
+
+                <div class="col-12">
+                  <p><strong>Efecto de comprobante:</strong> Ingreso</p>
+                </div>
+
+                <div class="col-12">
+                  <p><strong>Exportación:</strong> No aplica</p>
+                </div>
+
+              </div>
+            </div>
+
+            <hr class="my-4" />
+            <div class="pl-md-4">
+              <div class="row">
+                <div class="col-12">
+                  <p><strong>RFC emisor:</strong> {{emisor.Rfc}}</p>
+                </div>
+              
+                <div class="col-12">
+                  <p><strong>Nombre emisor:</strong> {{emisor.RazonSocial}}</p>
+                </div>
+
+                <div class="col-12">
+                  <p><strong>Régimen fiscal:</strong> {{emisor.mi_regimen_fiscal.texto}}</p>
+                </div>
+
+              </div>
+            </div>
+
+            <hr class="my-4" />
+            <div class="pl-md-4">
+              <div class="row">
+                <div class="col-12">
+                  <p><strong>RFC receptor:</strong> {{factura.receptor.Rfc}}</p>
+                </div>
+              
+                <div class="col-12">
+                  <p><strong>Nombre receptor:</strong> {{factura.receptor.Nombre}}</p>
+                </div>
+
+                <div class="col-12">
+                  <p><strong>Régimen fiscal receptor:</strong> {{factura.receptor.mi_regimen_fiscal.texto}}</p>
+                </div>
+
+                <div class="col-12">
+                  <p><strong>Cod. postal receptor:</strong> {{factura.receptor.DomicilioFiscalReceptor}}</p>
+                </div>
+
+                <div class="col-12">
+                  <p><strong>Uso CFDI:</strong> {{factura.receptor.mi_uso_cfdi.texto}}</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="row">
+            <div class="col-12">
+              <div class="table-responsive table-responsive-sm">
+                <table class="table table-bordered table-sm">
+                  <thead>
+                    <tr>
+                      <th><strong>Clave Prod y/o Serv</strong></th>
+                      <th><strong>Cantidad</strong></th>
+                      <th><strong>Clave de unidad</strong></th>
+                      <th><strong>Unidad</strong></th>
+                      <th><strong>Valor unitario</strong></th>
+                      <th><strong>Importe</strong></th>
+                      <th><strong>Descuento</strong></th>
+                      <th><strong>Objeto impuesto</strong></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <ng-container *ngFor="let item of factura.conceptos; index as i">
+                      <tr>
+                        <td class="table-c-m text-center">{{ item.mi_clave_prod_serv.id }}</td>
+                        <td class="table-c-m text-center">{{ item.Cantidad | number: '1.2-2' }}</td>
+                        <td class="table-c-m text-center">{{ item.mi_clave_unidad.id }}</td>
+                        <td class="table-c-m text-center">{{ item.Unidad }}</td>
+                        <td class="table-c-m text-center">{{ item.ValorUnitario | number: '1.2-2' }}</td>
+                        <td class="table-c-m text-center">{{ item.Importe | number: '1.2-2' }}</td>
+                        <td class="table-c-m text-center">{{ item.Descuento | number: '1.2-2' }}</td>
+                        <td class="table-c-m text-center">{{ item.ObjetoImp }}</td>
+                      </tr>
+                      <tr>
+                        <td colspan="1" class="table-c-m text-center">
+                          <strong>Descripción</strong>
+                        </td>
+                        <td colspan="3" class="table-c-m text-center">
+                          {{ item.Descripcion }}
+                        </td>
+                        <td colspan="4" class="table-c-m text-center">
+                          <ng-container *ngIf="item.ObjetoImp === 'Si obj de impuesto.'">
+                            <table width="100%" style="border-collapse: collapse; border: none;">
+                              <tr>
+                                <td><strong>Impuesto</strong></td>
+                                <td><strong>Tipo</strong></td>
+                                <td><strong>Base</strong></td>
+                                <td><strong>Tipo Factor</strong></td>
+                                <td><strong>Tasa o Cuota</strong></td>
+                                <td><strong>Importe</strong></td>
+                              </tr>
+                              <tr *ngFor="let item_imp of item.Impuestos">
+                                <td>{{ item_imp.Impuesto }}</td>
+                                <td>{{ item_imp.Tipo }}</td>
+                                <td>{{ item_imp.Base }}</td>
+                                <td>{{ item_imp.TipoFactor }}</td>
+                                <td>{{ item_imp.TasaOCuota }}</td>
+                                <td>{{ item_imp.Importe }}</td>
+                              </tr>
+                            </table>
+                          </ng-container>
+                        </td>
+                      </tr>
+                    </ng-container>
+                    
+                  </tbody>
+                </table> 
+              </div>
+              
+            </div>
+          </div>
+
+          <br>
+          <div class="d-none d-sm-none d-md-block">
+
+            <div class="pl-md-4">
+              <div class="row">
+                <div class="col-6">
+                  <p><strong>Moneda:</strong> Peso Mexicano</p>
+                </div>
+              
+                <div class="col-6">
+                  <p><strong>Subtotal</strong> ${{factura.Subtotal | number: '1.2-2'}}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pl-md-4">
+              <div class="row">
+                <div class="col-6">
+                  <p><strong>Forma de pago:</strong> {{factura.mi_forma_pago.texto}}</p>
+                </div>
+              
+                <div class="col-6">
+                  <p><strong>Descuento</strong> ${{factura.Descuento | number: '1.2-2'}}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pl-md-4">
+              <div class="row">
+                <div class="col-6">
+                  <p><strong>Método de pago:</strong> {{factura.mi_metodo_pago.texto}}</p>
+                </div>
+              
+                <div class="col-6">
+                  <p><strong>Impuestos trasladados</strong> IVA 16.00% ${{factura.TotalImpuestosTrasladados | number: '1.2-2'}}</p>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="factura.conceptos.length > 0 && factura.conceptos[0].ObjetoImpRet == 1" class="pl-md-4">
+              <div class="row">
+                <div class="col-6">
+                </div>
+              
+                <div class="col-6">
+                  <p><strong>Impuestos retenidos</strong> IVA ${{factura.TotalImpuestosRetenidosIva}}</p>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="factura.conceptos.length > 0 && factura.conceptos[0].ObjetoImpRet == 1" class="pl-md-4">
+              <div class="row">
+                <div class="col-6">
+                </div>
+              
+                <div class="col-6">
+                  <p><strong>Impuestos retenidos</strong> ISR ${{factura.TotalImpuestosRetenidosIsr}}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pl-md-4">
+              <div class="row">
+                <div class="col-6">
+                </div>
+              
+                <div class="col-6">
+                  <p><strong>Total</strong> ${{factura.Total | number: '1.2-2'}}</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="d-block d-sm-block d-md-none">
+
+            <div class="pl-md-4">
+              <div class="row">
+                <div class="col-12">
+                  <p><strong>Subtotal</strong> ${{factura.Subtotal | number: '1.2-2'}}</p>
+                </div>
+
+                <div class="col-12">
+                  <p><strong>Descuento</strong> ${{factura.Descuento | number: '1.2-2'}}</p>
+                </div>
+
+                <div class="col-12">
+                  <p><strong>Impuestos trasladados</strong> IVA 16.00% ${{factura.TotalImpuestosTrasladados | number: '1.2-2'}}</p>
+                </div>
+
+                <div class="col-12">
+                  <p><strong>Impuestos trasladados</strong> IVA 16.00% ${{factura.TotalImpuestosTrasladados | number: '1.2-2'}}</p>
+                </div>
+
+                <div *ngIf="factura.conceptos.length > 0 && factura.conceptos[0].ObjetoImpRet == 1" class="col-12">
+                  <p><strong>Impuestos retenidos</strong> IVA ${{factura.TotalImpuestosRetenidosIva}}</p>
+                </div>
+
+                <div *ngIf="factura.conceptos.length > 0 && factura.conceptos[0].ObjetoImpRet == 1" class="col-12">
+                  <p><strong>Impuestos retenidos</strong> ISR ${{factura.TotalImpuestosRetenidosIsr}}</p>
+                </div>
+
+                <div class="col-12">
+                  <p><strong>Total</strong> ${{factura.Total | number: '1.2-2'}}</p>
+                </div>
+
+              </div>
+            </div>
+
+            <hr class="my-4" />
+            <div class="pl-md-4">
+              <div class="row">
+                <div class="col-12">
+                  <p><strong>Moneda:</strong> Peso Mexicano</p>
+                </div>
+
+                <div class="col-12">
+                  <p><strong>Forma de pago:</strong> {{factura.mi_forma_pago.texto}}</p>
+                </div>
+
+                <div class="col-12">
+                  <p><strong>Método de pago:</strong> {{factura.mi_metodo_pago.texto}}</p>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+          
+        </div> 
+        <div *ngIf="selectedTab1" class="card-footer py-4">
+         
+          <div class="btn-wrapper text-center">
+            <a href="javascript:void(0)" class="mt-1 btn btn-neutral btn-icon" (click)="aCancelar(selectObj,selectObjIndex, modalCancelar)">
+              <span class="btn-inner--icon"><i class="far fa-save"></i></span>
+              <span class="btn-inner--text">Cancelar</span>
+            </a>
+          </div> 
+           
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+  
+</div>
+
+<ng-template #modalCancelar let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">
+      Cancelar factura
+    </h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    
+    <div class="row">
+      <div class="col-12">
+        <div class="form-group">
+          <label class="form-control-label" for="motivoCancelacion">Motivo de la cancelación</label>
+          <select class="form-control" id="motivoCancelacion" [(ngModel)]="motivo">
+              <option value="01">01-Comprobante emitido con errores con relación</option>
+              <option value="02">02-Comprobante emitido con errores sin relación</option>
+              <option value="03">03-No se llevó a cabo la operación</option>
+              <option value="04">04-Operación nominativa relacionada en una factura global</option>
+           </select>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-sm btn-info" (click)="modal.close('Save click')">Atrás</button>
+    <button type="button" class="btn btn-sm btn-primary" (click)="modal.close('Save click');cancelar(selectObj,selectObjIndex)" [disabled]="motivo == null">Aceptar</button>
+  </div>
+</ng-template>
+
+

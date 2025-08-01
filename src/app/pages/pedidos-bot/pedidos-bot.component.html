@@ -1,0 +1,310 @@
+<div class="header py-7 py-lg-7" #gradiente>
+  <div class="container">
+    <div class="header-body text-center mb-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-6">
+          <h1 class="text-white">Pedidos {{empresa}}</h1>
+          <!-- <p class="text-lead text-light">Use these awesome forms to login or create new account in your project for free.</p> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="separator separator-bottom separator-skew zindex-100">
+    <svg x="0" y="0" viewBox="0 0 2560 100" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+      <polygon class="fill-default" points="2560 0 2560 100 0 100"></polygon>
+    </svg>
+  </div>
+</div>
+<!-- Page content -->
+<div class="container mt--8 movil">
+  <div [hidden]="!lista" class="row justify-content-center">
+    <div class="col-12">
+      
+
+      <nav>
+        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+          <a [ngClass]="{'nav-item nav-link active': selectedTab1, 'nav-item nav-link': !selectedTab1}"
+            [ngStyle]="{'background': selectedTab1 ? '#a6b7cb' : '#b8cadf' }"
+            style="cursor: pointer;" 
+            id="nav-tab1" data-toggle="tab" role="tab" aria-controls="nav-1" aria-selected="true" (click)="selectTab(1)">
+            <strong><i class="fa fa-angle-right"></i> Pedidos en Curso</strong>
+          </a>
+          <a [ngClass]="{'nav-item nav-link active': selectedTab2, 'nav-item nav-link': !selectedTab2}"
+            [ngStyle]="{'background': selectedTab2 ? '#a6b7cb' : '#b8cadf' }"
+            style="cursor: pointer;" 
+            id="nav-tab2" data-toggle="tab" role="tab" aria-controls="nav-2" aria-selected="false" (click)="selectTab(2)">
+            <strong><i class="fa fa-angle-right"></i> Pedidos Finalizados/Cancelados</strong>
+          </a>
+        </div>
+      </nav>
+      <div class="tab-content" id="nav-tabContent">
+        <div [ngClass]="{'tab-pane fade show active': selectedTab1, 'tab-pane fade': !selectedTab1}" id="nav-1" role="tabpanel" aria-labelledby="nav-tab1">
+
+          <div class="card bg-secondary shadow border-0">
+            <!-- <div class="card-header bg-white border-0">
+              <div class="row align-items-center">
+                <div class="col-8">
+                  <h3 class="mb-0">Mis pedidos</h3>
+                </div>
+              </div>        
+            </div> -->
+            <div class="table-responsive">
+              <table class="table align-items-center table-flush responsive-table">
+                <thead class="thead-light">
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Hora</th>
+                    <th scope="col">Total</th>
+                    <th scope="col">PDF</th>
+                    <th scope="col"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of listado | slice:desde1:hasta1; let i = index">
+                    <td>                  
+                      {{item.orden}}
+                    </td>
+                    <td>
+                      {{item.created_at | date:'dd/MM/yyyy'}}
+                    </td>
+                    <td>
+                      {{item.created_at | date:'HH:mm:ss'}}
+                    </td>
+                    <td>                  
+                      {{item.total}}
+                    </td>
+                    <td>
+                      <a class="btn btn-outline-danger btn-sm" (click)="pdf(item)" ngbTooltip="{{'Descargar PDF'}}"><i class="far fa-file-pdf"></i> PDF</a>
+                    </td>
+                    <td class="text-right">
+                      <a class="btn btn-sm btn-primary" (click)="ver(item, i)">Ver</a>
+                      <a class="btn btn-sm btn-primary" (click)="cancelar(item, i)">Cancelar</a>
+                      <a class="btn btn-sm btn-primary" (click)="finalizar(item, i)">Finalizar</a>
+                    </td>
+                  </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            <div class="card-footer py-4">
+              <br>
+              <mat-paginator #paginador1 [length]="listado.length" [pageSize]="pageSize1" (page)="cambiarpagina1($event)">
+              </mat-paginator> 
+            </div> 
+
+          </div>
+
+        </div>
+        <div [ngClass]="{'tab-pane fade show active': selectedTab2, 'tab-pane fade': !selectedTab2}" id="nav-2" role="tabpanel" aria-labelledby="nav-tab2">
+          
+          <div class="card bg-secondary shadow border-0">
+            <div class="card-header bg-white border-0">
+              <div class="row align-items-center">
+                <div class="col-md-6 ml-auto">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-fecha"></label>
+                    <div class="input-group">
+                      <input class="form-control" placeholder="dd/mm/yyyy"
+                              #c1="ngModel" [(ngModel)]="model1" name="d1" ngbDatepicker #d1="ngbDatepicker">
+                      <div class="input-group-append">
+                        <button class="btn btn-outline-secondary calendar fecha" (click)="d1.toggle()" type="button"></button>
+                      </div>
+
+                      <a class="btn btn-primary ml-2" (click)="getFinalizados(c1)">Buscar</a>
+
+                    </div>
+                  </div>
+                </div>
+              </div>        
+            </div>
+            <div class="table-responsive">
+              <table class="table align-items-center table-flush responsive-table">
+                <thead class="thead-light">
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Hora</th>
+                    <th scope="col">Total</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">PDF</th>
+                    <th scope="col"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of listado2 | slice:desde2:hasta2; let i = index">
+                    <td>                  
+                      {{item.orden}}
+                    </td>
+                    <td>
+                      {{item.created_at | date:'dd/MM/yyyy'}}
+                    </td>
+                    <td>
+                      {{item.created_at | date:'HH:mm:ss'}}
+                    </td>
+                    <td>                  
+                      {{item.total}}
+                    </td>
+                    <td>                  
+                      {{item.estado}}
+                    </td>
+                    <td>
+                      <a class="btn btn-outline-danger btn-sm" (click)="pdf(item)" ngbTooltip="{{'Descargar PDF'}}"><i class="far fa-file-pdf"></i> PDF</a>
+                    </td>
+                    <td class="text-right">
+                      <a class="btn btn-sm btn-primary" (click)="ver(item, i)">Ver</a>
+                    </td>
+                  </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            <div class="card-footer py-4">
+              <br>
+              <mat-paginator #paginador2 [length]="listado2.length" [pageSize]="pageSize2" (page)="cambiarpagina2($event)">
+              </mat-paginator> 
+            </div> 
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div [hidden]="lista" class="row justify-content-center">
+    <div class="col-md-12">
+      <div class="card bg-secondary shadow border-0 movil">
+        
+        <div class="card-body movil">
+
+          <div class="btn-wrapper text-right">
+            <a href="javascript:void(0)" class="mt-1 btn btn-sm btn-neutral btn-icon"
+              (click)="atras()">
+              <span class="btn-inner--icon"><i class="fas fa-arrow-left"></i></span>
+              <span class="btn-inner--text">Atrás</span>
+            </a>
+          </div>
+
+          <h6 class="heading-small text-muted mb-2">Detalles</h6>
+          <div class="pl-md-4">
+            <div class="row">
+              <div class="col-md-6">
+                <p><strong>Pedido:</strong> {{orden}}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pl-md-4">
+            <div class="row">
+              <div class="col-md-6">
+                <p><strong>Fecha:</strong> {{fecha | date:'dd/MM/yyyy'}}</p>
+              </div>
+            
+              <div class="col-md-6">
+                <p><strong>Hora:</strong> {{hora | date:'HH:mm:ss'}}</p>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="flag_colores === 1" class="row">
+            <div class="col-12">
+              <table class="table table-bordered table-sm">
+                <thead>
+                  <tr>
+                    <th>Cant</th>
+                    <th>Producto</th>
+                    <th>Color</th>
+                    <th>Talla</th>
+                    <th>P.U.</th>
+                    <th>Importe</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of detalles; index as i">
+                    <td class="table-c-m">{{item.cantidad}}</td>
+                    <td class="table-c-m">{{item.producto.nombre}}</td>
+                    <td class="table-c-m">{{item.color.nombre}}</td>
+                    <td class="table-c-m">{{item.tipo.nombre}}</td>
+                    <td class="table-c-m">{{item.precio_unitario}}</td>
+                    <td class="table-c-m">{{ (item.cantidad * item.precio_unitario) | number: '1.2-2'}}</td>
+                  </tr>
+                  <tr>
+                    <td colspan="5" class="table-c-m text-right">Subtotal</td>
+                    <td class="table-c-m">{{subtotal | number: '1.2-2'}}</td>
+                  </tr>
+                  <tr>
+                    <td colspan="5" class="table-c-m text-right">Envío</td>
+                    <td class="table-c-m">{{envio | number: '1.2-2'}}</td>
+                  </tr>
+                  <tr>
+                    <td colspan="5" class="table-c-m text-right">Total</td>
+                    <td class="table-c-m">{{total | number: '1.2-2'}}</td>
+                  </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div *ngIf="flag_colores !== 1" class="row">
+            <div class="col-12">
+              <table class="table table-bordered table-sm">
+                <thead>
+                  <tr>
+                    <th>Cant</th>
+                    <th>Producto</th>
+                    <th>P.U.</th>
+                    <th>Importe</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of detalles; index as i">
+                    <td class="table-c-m" data-label="Cant">{{item.cantidad}}</td>
+                    <td class="table-c-m" data-label="Producto">{{item.producto.nombre}}</td>
+                    <td class="table-c-m" data-label="Precio">{{item.precio_unitario}}</td>
+                    <td class="table-c-m" data-label="Subtotal">{{ (item.cantidad * item.precio_unitario) | number: '1.2-2'}}</td>
+                  </tr>
+                  <tr>
+                    <td colspan="3" class="table-c-m text-right">Subtotal</td>
+                    <td class="table-c-m">{{subtotal | number: '1.2-2'}}</td>
+                  </tr>
+                  <tr>
+                    <td colspan="3" class="table-c-m text-right">Envío</td>
+                    <td class="table-c-m">{{envio | number: '1.2-2'}}</td>
+                  </tr>
+                  <tr>
+                    <td colspan="3" class="table-c-m text-right">Total</td>
+                    <td class="table-c-m">{{total | number: '1.2-2'}}</td>
+                  </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+        </div> 
+        <div *ngIf="selectedTab1" class="card-footer py-4">
+         
+          <div class="btn-wrapper text-center">
+            <a href="javascript:void(0)" class="mt-1 btn btn-neutral btn-icon" (click)="cancelar(selectObj,selectObjIndex)">
+              <span class="btn-inner--icon"><i class="far fa-save"></i></span>
+              <span class="btn-inner--text">Cancelar</span>
+            </a>
+            <a href="javascript:void(0)" class="mt-1 btn btn-neutral btn-icon" (click)="finalizar(selectObj,selectObjIndex)">
+              <span class="btn-inner--icon"><i class="fas fa-edit"></i></span>
+              <span class="btn-inner--text">Finalizar</span>
+            </a>
+          </div> 
+           
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+  
+</div>
+
+

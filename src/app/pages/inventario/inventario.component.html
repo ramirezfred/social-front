@@ -1,0 +1,215 @@
+<div class="header py-7 py-lg-7" #gradiente>
+  <div class="container">
+    <div class="header-body text-center mb-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-6">
+          <h1 class="text-white">Inventario</h1>
+          <!-- <p class="text-lead text-light">Use these awesome forms to login or create new account in your project for free.</p> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="separator separator-bottom separator-skew zindex-100">
+    <svg x="0" y="0" viewBox="0 0 2560 100" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+      <polygon class="fill-default" points="2560 0 2560 100 0 100"></polygon>
+    </svg>
+  </div>
+</div>
+<!-- Page content -->
+<div class="container mt--8 ">
+  <div class="row justify-content-center">
+    <div class="col-md-12">
+      <div class="card bg-secondary shadow border-0">
+        <div class="card-header bg-transparent pb-5">
+          <!-- <div class="text-muted text-center mt-2 mb-3"><small>Sign in with</small></div>
+          <div class="btn-wrapper text-center">
+            <a href="javascript:void(0)" class="btn btn-neutral btn-icon">
+              <span class="btn-inner--icon"><img src="../assets/img/icons/common/github.svg"></span>
+              <span class="btn-inner--text">Github</span>
+            </a>
+            <a href="javascript:void(0)" class="btn btn-neutral btn-icon">
+              <span class="btn-inner--icon"><img src="../assets/img/icons/common/google.svg"></span>
+              <span class="btn-inner--text">Google</span>
+            </a>
+          </div> -->
+          <!-- <button (click)="generatePDFFromDivs()">Generar PDF</button> -->
+          <button (click)="print()">Print PDF</button><!-- 
+          <button #printButton (click)="clickBoton()">Imprimir PDF</button> -->
+        </div>
+
+        <div class="card-body">
+
+          <div #content_print id="print-section">
+            <div class="new-portada">
+              <img class="img-fluid" src="../../assets/img/portada1.PNG" alt="" style="width: 100%; height: 100%;">
+            </div>
+            <div *ngFor="let producto of productos_ropa; let i = index"
+             #elemento class="new-page my-div">
+
+
+              <!-- <img src="https://panel.goopy.app/assets/images/thumbnail_goopy.png" alt=""
+              style="
+                
+                width: 8.5in; height: 11in;
+                background-color: blue;
+                
+              "> -->
+              
+
+              <div class="row">
+                <div class="col-sm-4 text-center">
+                  <img class="img-fluid" src="https://panel.goopy.app/assets/images/thumbnail_goopy.png" alt="" style="max-width: 60% !important;">
+                </div>
+                <div class="col-sm-6" style="font-weight: bold; font-size: 40px; color: #ff9c00; margin-top: 20px;">
+                  {{producto.nombre}}
+                </div>
+                <div class="col-sm-2">
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-sm-4">
+                  <div class="row" style="
+                      display: flex;
+                      justify-content: space-between;
+                      height: 95%; /* asegúrate de que el contenedor tenga una altura definida*/
+                      align-items: center;">
+                    <div class="col-sm-12 text-center" *ngFor="let imagen of producto.imagenes" style="width: 100%;">
+                      <img class="img-fluid" src="{{imagen.url}}" alt="" style="max-width: 98% !important; max-height: 180px !important; border-radius: 50px 20px; padding: 2px;">
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="row">
+                    <div class="col-sm-12 text-center" [hidden]="tipo == 2"
+                      style="font-weight: bold; font-size: 26px; color: #ff9c00; margin-top: -12px;">
+                      PRECIO ${{producto.colores[0].tipos[0].precio | number: '1.2-2'}} MXN
+                    </div>
+                  </div>
+                  <div class="row" style="font-size: 14px;
+                      display: flex;
+                      justify-content: space-between;
+                      height: 95%; /* asegúrate de que el contenedor tenga una altura definida*/
+                      align-items: center;">
+                    
+                    <div class="col-sm-12" *ngFor="let color of producto.colores" style="width: 100%;">
+                      Tallas disponibles: Color <strong>{{color.nombre | uppercase}}</strong>
+                      <div class="row" style="margin-left: 4px;">
+                        <div class="col-sm-12" *ngFor="let tipo of color.tipos">
+                          <div *ngIf="tipo.stock > 0">
+                            <strong>{{tipo.nombre}}</strong> | {{tipo.stock}} Disponibles.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-2 text-center">
+                  <img class="img-fluid" src="../../assets/img/catalogo.PNG" alt="" style="width: 100%; height: 100%">
+                </div>
+              </div>
+              <div class="row pie-row" style="margin: 0; padding: 0;">
+                <div class="col-sm-12 text-center" style="margin: 0; padding: 0; width: 9in;">
+                  <img class="img-fluid pie-row" src="../../assets/img/pie.PNG" alt="" style="width: 100%;">
+                </div>
+              </div>
+              <!-- <div class="pie-row"
+                style="font-size: 24px; color: #ff9c00; text-align: center;">
+                GOOPY.APP
+              </div> -->
+            </div> 
+            <div class="new-portada">
+              <img class="img-fluid" src="../../assets/img/portada2.PNG" alt="" style="width: 100%; height: 100%;">
+            </div>
+            <div *ngFor="let producto of productos_tecno; let i = index"
+             #elemento class="new-page">
+
+
+              <!-- <img src="https://panel.goopy.app/assets/images/thumbnail_goopy.png" alt=""
+              style="
+                
+                width: 8.5in; height: 11in;
+                background-color: blue;
+                
+              "> -->
+              
+
+              <div class="row">
+                <div class="col-sm-4 text-center">
+                  <img class="img-fluid" src="https://panel.goopy.app/assets/images/thumbnail_goopy.png" alt="" style="max-width: 60% !important;">
+                </div>
+                <div class="col-sm-6" style="font-weight: bold; font-size: 40px; color: #ff9c00; margin-top: 20px;">
+                  {{producto.nombre}}
+                </div>
+                <div class="col-sm-2">
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-sm-4">
+                  <div class="row" style="
+                      display: flex;
+                      justify-content: space-between;
+                      height: 95%; /* asegúrate de que el contenedor tenga una altura definida*/
+                      align-items: center;">
+                    <div class="col-sm-12 text-center" *ngFor="let imagen of producto.imagenes" style="width: 100%;">
+                      <img class="img-fluid" src="{{imagen.url}}" alt="" style="max-width: 98% !important; max-height: 180px !important; border-radius: 50px 20px; padding: 2px;">
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="row">
+                    <div class="col-sm-12 text-center" [hidden]="tipo == 2"
+                      style="font-weight: bold; font-size: 26px; color: #ff9c00; margin-top: -12px;">
+                      PRECIO ${{producto.colores[0].tipos[0].precio | number: '1.2-2'}} MXN
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-sm-12" style="font-size: 14px; margin-top: 12px;">
+                      <strong>Especificaciones:</strong>
+                    </div>
+                    <div class="col-sm-12" style="font-size: 14px; margin-left: 4px;">
+                      {{producto.descripcion}}
+                    </div>
+                  </div>
+                  <div class="row" style="font-size: 14px;
+                      display: flex;
+                      justify-content: space-between;
+                      height: 95%; /* asegúrate de que el contenedor tenga una altura definida*/
+                      align-items: center;">
+                    
+                    <div class="col-sm-12" *ngFor="let color of producto.colores" style="width: 100%;">
+                      Tallas disponibles: Color <strong>{{color.nombre | uppercase}}</strong>
+                      <div class="row" style="margin-left: 4px;">
+                        <div class="col-sm-12" *ngFor="let tipo of color.tipos">
+                          <div *ngIf="tipo.stock > 0">
+                            <strong>{{tipo.nombre}}</strong> | {{tipo.stock}} Disponibles.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-2 text-center">
+                  <img class="img-fluid" src="../../assets/img/catalogo.PNG" alt="" style="width: 100%; height: 100%">
+                </div>
+              </div>
+              <div class="row pie-row" style="margin: 0; padding: 0;">
+                <div class="col-sm-12 text-center" style="margin: 0; padding: 0; width: 9in;">
+                  <img class="img-fluid pie-row" src="../../assets/img/pie.PNG" alt="" style="width: 100%;">
+                </div>
+              </div>
+              <!-- <div class="pie-row"
+                style="font-size: 24px; color: #ff9c00; text-align: center;">
+                GOOPY.APP
+              </div> -->
+            </div>  
+          </div>
+                   
+          
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+

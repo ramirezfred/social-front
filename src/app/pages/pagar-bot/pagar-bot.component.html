@@ -1,0 +1,159 @@
+<div class="header py-7 py-lg-7" #gradiente>
+  <div class="container">
+    <div class="header-body text-center mb-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-6">
+          <h1 class="text-white">Bienvenido {{empresa}}!</h1>
+          <!-- <p class="text-lead text-light">Use these awesome forms to login or create new account in your project for free.</p> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="separator separator-bottom separator-skew zindex-100">
+    <svg x="0" y="0" viewBox="0 0 2560 100" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+      <polygon class="fill-default" points="2560 0 2560 100 0 100"></polygon>
+    </svg>
+  </div>
+</div>
+<!-- Page content -->
+<div class="container mt--8 ">
+  <div class="row justify-content-center">
+    <div class="col-md-12">
+      <div class="card bg-secondary shadow border-0">
+        <!-- <div class="card-header bg-transparent pb-5">
+          <div class="text-muted text-center mt-2 mb-3"><small>Sign in with</small></div>
+          <div class="btn-wrapper text-center">
+            <a href="javascript:void(0)" class="btn btn-neutral btn-icon">
+              <span class="btn-inner--icon"><img src="../assets/img/icons/common/github.svg"></span>
+              <span class="btn-inner--text">Github</span>
+            </a>
+            <a href="javascript:void(0)" class="btn btn-neutral btn-icon">
+              <span class="btn-inner--icon"><img src="../assets/img/icons/common/google.svg"></span>
+              <span class="btn-inner--text">Google</span>
+            </a>
+          </div>
+        </div> -->
+        <div class="card-body">
+          
+          <h6 class="heading-small text-muted mb-2">Cliente</h6>
+          <div class="pl-md-4">
+            <div class="row">
+
+              <div class="col-md-6">
+                <p><strong>Nombre:</strong> {{nombre}}</p>
+              </div>
+            
+              <div class="col-md-6">
+                <p><strong>Teléfono:</strong> {{telefono}}</p>
+              </div>
+            
+            </div>
+          </div>
+
+          <hr class="my-0" />
+          <h6 class="heading-small text-muted mb-2">Pago</h6>
+          <div class="pl-md-4">
+            <div class="row">
+              <div class="col-md-6">
+                <p><strong>Status:</strong> {{estado}}</p>
+              </div>
+              <div class="col-md-6">
+                <p><strong>Monto ($MXN):</strong> {{costo_bot | number: '1.2-2'}}</p>
+              </div>
+            </div>           
+          </div>
+
+          <hr [hidden]="estado !== 'No Pagado' " class="my-0" />
+          <h6 [hidden]="estado !== 'No Pagado' " class="heading-small text-muted mb-2">Métodos de pago</h6>
+          <div [hidden]="estado !== 'No Pagado' " class="pl-md-4">
+            <div class="row">
+              <div class="col-md-12 text-center" style="margin-top: 6px;">
+                <button type="button" class="btn btn-primary" (click)="open(modalPagoTarjeta);initPagoConekta()">Pago con Crédito/Débito</button>
+              </div>
+              <!-- <div class="col-md-6 text-center" style="margin-top: 6px;">
+                <div #paypal id="paypal"></div>
+              </div> -->
+            </div>           
+          </div>
+                
+          
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<ng-template #modalPagoTarjeta let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">
+      Pago con Crédito/Débito:
+    </h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+
+    <div class="row">
+      <div class="col-12" >
+        Monto <strong>{{costo_bot | number: '1.2-2'}} MXN</strong> 
+      </div>
+    </div>
+    <br>
+    
+    <!-- <div class="row">
+      <div class="col-12" >
+        <small class="bold" style="color: #dc3545 !important;">
+          En pago con tarjeta se tiene un incremento del 4%
+        </small>
+      </div>
+    </div>
+    <br> -->
+
+    <form autocomplete="off" [formGroup]="paymentForm">
+      <div class="row">
+        <div class="col-12 form-group">
+          <label>Nombre del titular</label>
+          <input type="text" class="form-control" id="name" placeholder="Como aparece en la tarjeta" formControlName="name" [ngStyle]="{'border': formErrors.name ? '1px solid #c71717' : '2px solid #dadfe6' }">
+        </div>
+        <div class="col-12 form-group">
+          <label>Número de tarjeta</label>
+          <input type="number" class="form-control" id="numero" formControlName="number" [ngStyle]="{'border': formErrors.number ? '1px solid #c71717' : '2px solid #dadfe6' }" maxlength="16">
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 form-group">
+          <label>Fecha de expiración</label>
+        </div>
+      </div>  
+      <div class="row" style="margin-top: -44px;">
+        <div class="col-4 form-group">
+          <label>&nbsp;</label>
+          <input type="number" class="form-control" id="exp_month" placeholder="Mes (2 dígitos)" formControlName="exp_month" [ngStyle]="{'border': formErrors.exp_month ? '1px solid #c71717' : '2px solid #dadfe6' }">
+        </div>
+        <div class="col-4 form-group">
+          <label>&nbsp;</label>
+          <input type="number" class="form-control" id="exp_year" placeholder="Año (2 dígitos)" formControlName="exp_year" [ngStyle]="{'border': formErrors.exp_year ? '1px solid #c71717' : '2px solid #dadfe6' }" >
+        </div>
+        <div class="col-4 form-group">
+          <label>CVV</label>
+          <input type="number" class="form-control" id="cvc" placeholder="123" formControlName="cvc" [ngStyle]="{'border': formErrors.cvc ? '1px solid #c71717' : '2px solid #dadfe6' }">
+        </div>
+      </div>
+      <!-- <div class="row">
+        <div class="col-12 form-group">
+          <label>¿Deseas guardar la información de tu tarjeta para próximas compras?</label>
+          <br>
+          <nb-checkbox formControlName="check">Guarda tarjeta</nb-checkbox>
+        </div>
+      </div> -->
+      
+    </form>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-sm btn-info" (click)="modal.close('Save click')" #btnAtras id="btnAtras">Atrás</button>
+    <button type="button" class="btn btn-sm btn-primary" (click)="pagar(paymentForm)">Pagar</button>
+  </div>
+</ng-template>

@@ -1,0 +1,60 @@
+<div class="header pb-8 pt-5 pt-md-8" #gradiente >
+  
+</div>
+<!-- Page content -->
+<div class="container-fluid mt--7">
+
+
+  <div *ngIf="card == 2" class="row">
+    <div class="col-12" style="display:block; margin:auto">
+      <div class="card shadow">
+        <div class="card-header border-0">
+          <div class="row align-items-center">
+            <div class="col-8">
+              <h3 class="mb-0">Comentarios</h3>
+            </div>
+            <div class="col-4 text-right">
+              <a class="btn btn-sm btn-info" (click)="cargarPost()">Ver post</a>
+            </div>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table align-items-center table-flush">
+            <thead class="thead-light">
+              <tr>
+                <th scope="col">Fecha</th>
+                <!-- <th scope="col">Usuario</th> -->
+                <th scope="col">Mensaje</th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of comments; let i = index">
+                <td>
+                  {{item.timestamp | date:'yyyy-MM-dd HH:mm:ss'}}
+                </td>
+                <!-- <td>
+                  {{item.from.name}}
+                </td> -->
+                <td>
+                  {{item.text}}
+                </td>
+                <td class="text-right">
+                  <button class="btn btn-sm btn-primary" (click)="postComments(item, i)">Responder</button>
+                </td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+        <!-- <div class="card-footer py-4">
+        </div> -->
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+
+

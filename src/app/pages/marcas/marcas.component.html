@@ -1,0 +1,372 @@
+<div class="header pb-8 pt-5 pt-md-8" #gradiente >
+  
+</div>
+<!-- Page content -->
+<div class="container-fluid mt--7">
+  <!-- Table -->
+  <div [hidden]="!lista || pago" class="row">
+    <div class="col">
+      <div class="card shadow">
+        <!-- <div class="card-header border-0">
+          <h3 class="mb-0">Lista de Negocios</h3>
+        </div> -->
+        <div class="card-header bg-white border-0">
+          <div class="row align-items-center">
+            <div class="col-8">
+              <h3 class="mb-0">Mis marcas</h3>
+            </div>
+            <div class="col-4 text-right">
+              <a class="btn btn-sm btn-primary" (click)="aCrear()">Nueva</a>
+            </div>
+          </div>
+          <div class="row mt-2">
+            <div class="col-12 text-right" style="color: red;">
+              <small>
+                Si quieres eliminar el cobro recurrente, elimina tu marca.
+              </small>              
+            </div>
+          </div>
+          
+        </div>
+        <div class="table-responsive">
+          <table class="table align-items-center table-flush">
+            <thead class="thead-light">
+              <tr>
+                <th scope="col">Nombre</th>
+                <th scope="col">Servicios</th>
+                <th scope="col">Próximo pago automático</th>
+                <th scope="col">Pago</th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of listado | slice:desde1:hasta1; let i = index">
+                <td>
+                  {{item.nombre}}
+                </td>
+                <td>
+                  <div class="mt-1" *ngFor="let servicio of item.servicios; let j = index">
+                    <span class="badge badge-primary badge-pill align-items-center">
+                      {{ servicio }} 
+                      <button type="button" class="btn btn-danger btn-icon btn-sm ml-2" (click)="removeServiceTabla(item, j)" ngbTooltip="Eliminar"><i class="fas fa-times"></i></button>
+                    </span>
+                  </div>
+                </td>
+                <td>
+                  {{item.pay_next}}
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-primary" [disabled]="item.status == 1" (click)="aPagar(item, i);getCostoMarca()">Pagar ahora</button>
+                </td>
+                <td class="text-right">
+                  <a class="btn btn-sm btn-primary" (click)="aEditar(item, i)">Editar</a>
+                  <a class="btn btn-sm btn-primary" (click)="eliminar(item, i)">Eliminar</a>
+                </td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer py-4">
+          <br>
+          <mat-paginator #paginador1 [length]="listado.length" [pageSize]="pageSize1" (page)="cambiarpagina1($event)">
+          </mat-paginator> 
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div [hidden]="lista || pago" class="row">
+    <div class="col-xl-12 order-xl-1">
+      <div class="card bg-secondary shadow">
+        <div class="card-header bg-white border-0">
+          <div class="row align-items-center">
+            <div class="col-12">
+              <h3 class="mb-0">Marca</h3>
+            </div>
+            <!-- <div class="col-4 text-right">
+              <a href="#!" class="btn btn-sm btn-primary">Settings</a>
+            </div> -->
+          </div>
+        </div>
+        <div class="card-body">
+          <form autocomplete="off" [formGroup]="myForm" >
+            <h6 class="heading-small text-muted mb-4">Información de la Marca</h6>
+            <div class="pl-lg-4">
+              <div class="row">
+                <div class="col-lg-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-nombre">Nombre</label>
+                    <input type="text" id="input-nombre" class="form-control" placeholder="Nombre" formControlName="nombre" [class.is-invalid]="nombreNoValido">
+                    <small *ngIf="nombreNoValido" class="text-danger">
+                      Ingrese 3 letras (como mínimo)
+                    </small>
+                  </div>
+                </div>
+                
+              </div>
+
+            </div>
+            <h6 class="heading-small text-muted mb-4">Describe brevemente los servicios que ofreces</h6>
+            <div class="pl-lg-4">
+              <div class="row">
+                <div class="col-lg-12">
+                  <div class="card">
+                    <div class="card-header">
+                      <div class="col-12 text-center">
+                        <a class="btn btn-sm btn-outline-warning" (click)="aCrearService(modalService)" style="width: 30%;">Nuevo</a>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <span *ngFor="let item of servicios; let i = index"
+                        class="badge badge-primary badge-pill align-items-center">
+                        {{ item }} 
+                        <button type="button" class="btn btn-danger btn-icon btn-sm ml-2" (click)="removeServiceForm(i)"><i class="fas fa-times"></i></button>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                
+              </div>
+
+            </div>
+
+            <hr class="my-4" />
+            <h6 class="heading-small text-muted mb-4">Adjunta tu logo en PNG</h6>
+            <div class="pl-md-4">
+              <div class="row">
+                <div class="col-md-12">
+                  
+                  <div class="form-group">
+                    <!--- DEFINIER COMPONENTE DE FILE-->
+                    <div class="wrapper">
+                      <div class="position-relative">
+                          <h3 class="etiqueta">Subir imagen</h3>
+                          <input class="input-file" (change)="capturarFile($event)" type="file" accept="image/png">
+                          <div class="preview-img" *ngIf="previsualizacion">
+                              <button class="clear-image" type="button" (click)="clearImage()" >Clear</button>
+                              <img  [src]="previsualizacion" alt="">
+                          </div>
+                        
+                          <!-- <div class="p-1">
+                              <small>Se aceptan archivos imágenes de tipo .png</small>
+                          </div>
+                          <div class="wrapper-button" *ngIf="previsualizacion && estado === 'No Pagado' ">
+                              <button type="button" class="button-subir" [disabled]="loading" (click)="subirArchivo()">
+                                  {{(loading) ? 'Cargando.....' : 'Subir Archivo'}}
+                              </button>
+                          </div>
+                          <br> -->
+                          <!-- <div class="wrapper-button" *ngIf="previsualizacion">
+                            <button type="button" class="button-subir" [disabled]="loading" (click)="subirArchivoV2()">
+                                {{(loading) ? 'Cargando.....' : 'Subir Archivo V2'}}
+                            </button>
+                          </div> -->
+
+                      </div>
+                    
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+              
+              
+            </div>
+            
+          </form>
+
+          <br>
+          <a class="btn btn-info" (click)="atras()">Atrás</a>
+          <a class="btn btn-primary" (click)="guardar()">Aceptar</a>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- <hr>
+    <pre>
+      Estado del formulario: {{ myForm.valid }}
+      <br>
+      Status: {{ myForm.status }}
+    </pre>
+
+    <pre>
+
+      {{ myForm.value | json }}
+
+    </pre>
+ -->
+  </div>
+
+  <div [hidden]="!pago" class="row">
+    <div class="col">
+      <div class="card shadow">
+        <!-- <div class="card-header border-0">
+          <h3 class="mb-0">Lista de Negocios</h3>
+        </div> -->
+        <div class="card-header bg-white border-0">
+          <div class="row align-items-center">
+            <div class="col-8">
+              <h3 class="mb-0">Métodos de pago</h3>
+            </div>
+            <div class="col-4 text-right">
+              <a class="btn btn-sm btn-primary" (click)="atras()">Atrás</a>
+            </div>
+          </div>
+          
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-12 text-center">
+              <button type="button" class="btn btn-primary" (click)="open(modalPagoTarjeta);initPagoConekta()">Pago con Crédito/Débito</button>
+            </div>
+            <!-- <div class="col-6 text-center">
+              <div #paypal id="paypal"></div>
+            </div> -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<ng-template #modalService let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title"><i class="ni ni-settings-gear-65"> Nuevo servicio</i></h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <form autocomplete="off" #forma="ngForm">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="form-group">
+            <label class="form-control-label" for="input-data">Servicio</label>
+            <input type="text" id="input-data" class="form-control" placeholder="Ejemplo: Venta de comida" 
+            name="data"
+            [class.is-invalid]="data.invalid && data.touched"
+            required
+            minlength="3"
+            maxlength="100" 
+            [(ngModel)]="service_description"
+            #data="ngModel">
+            <small *ngIf="data.invalid && data.touched"
+                class="form-text text-danger">Campo requerido</small>
+          </div>
+          
+        </div>
+      </div>
+    </form>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-sm btn-info" (click)="modal.close('Save click')">Atrás</button>
+    <button type="button" class="btn btn-sm btn-primary" (click)="newService(forma)">Aceptar</button>
+  </div>
+</ng-template>
+
+<ng-template #modalPagoTarjeta let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">
+      Pago con Crédito/Débito:
+    </h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+
+    <div class="row">
+      <div class="col-12" >
+        Monto <strong>{{costo_marca | number: '1.2-2'}} MXN</strong> 
+      </div>
+    </div>
+    <br>
+    
+    <!-- <div class="row">
+      <div class="col-12" >
+        <small class="bold" style="color: #dc3545 !important;">
+          En pago con tarjeta se tiene un incremento del 4%
+        </small>
+      </div>
+    </div>
+    <br> -->
+
+    <form autocomplete="off" [formGroup]="paymentForm">
+      <div class="row">
+        <div class="col-12 form-group">
+          <label>Nombre del titular</label>
+          <input type="text" class="form-control" id="name" placeholder="Como aparece en la tarjeta" formControlName="name" [ngStyle]="{'border': formErrors.name ? '1px solid #c71717' : '2px solid #dadfe6' }">
+        </div>
+        <div class="col-12 form-group">
+          <label>Número de tarjeta</label>
+          <input type="number" class="form-control" id="numero" formControlName="number" [ngStyle]="{'border': formErrors.number ? '1px solid #c71717' : '2px solid #dadfe6' }" maxlength="16">
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 form-group">
+          <label>Fecha de expiración</label>
+        </div>
+      </div>  
+      <div class="row" style="margin-top: -44px;">
+        <div class="col-4 form-group">
+          <label>&nbsp;</label>
+          <input type="number" class="form-control" id="exp_month" placeholder="Mes (2 dígitos)" formControlName="exp_month" [ngStyle]="{'border': formErrors.exp_month ? '1px solid #c71717' : '2px solid #dadfe6' }">
+        </div>
+        <div class="col-4 form-group">
+          <label>&nbsp;</label>
+          <input type="number" class="form-control" id="exp_year" placeholder="Año (2 dígitos)" formControlName="exp_year" [ngStyle]="{'border': formErrors.exp_year ? '1px solid #c71717' : '2px solid #dadfe6' }" >
+        </div>
+        <div class="col-4 form-group">
+          <label>CVV</label>
+          <input type="number" class="form-control" id="cvc" placeholder="123" formControlName="cvc" [ngStyle]="{'border': formErrors.cvc ? '1px solid #c71717' : '2px solid #dadfe6' }">
+        </div>
+      </div>
+      <!-- <div class="row">
+        <div class="col-12 form-group">
+          <label>¿Deseas guardar la información de tu tarjeta para próximas compras?</label>
+          <br>
+          <nb-checkbox formControlName="check">Guarda tarjeta</nb-checkbox>
+        </div>
+      </div> -->
+      
+    </form>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-sm btn-info" (click)="modal.close('Save click')" #btnAtras id="btnAtras">Atrás</button>
+    <button type="button" class="btn btn-sm btn-primary" (click)="pagar(paymentForm)">Pagar</button>
+  </div>
+</ng-template>
+
+<ng-template #modalPagos let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">
+      Metodos de pago
+    </h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    
+    <div class="row">
+      <div class="col-6">
+        <button type="button" class="btn btn-sm btn-info" (click)="open(modalPagoTarjeta)">Pagar con Crédito/Débito</button>
+      </div>
+      <div class="col-6">
+        <button type="button" class="btn btn-sm btn-info" (click)="renderButtonPayPal()">Pagar con PayPal</button>
+      </div>
+    </div>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-sm btn-info" (click)="modal.close('Save click')">Atrás</button>
+  </div>
+</ng-template>
+
+

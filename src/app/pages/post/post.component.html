@@ -1,0 +1,88 @@
+<div class="header pb-8 pt-5 pt-md-8" #gradiente >
+  
+</div>
+<!-- Page content -->
+<div class="container-fluid mt--7">
+  <!-- Table -->
+  <div class="row">
+    <div class="col-xl-5 col-lg-6 col-md-6 col-sm-9" style="display:block; margin:auto">
+      <div class="card shadow">
+        <!-- <div class="card-header border-0">
+          <h3 class="mb-0">Lista de Negocios</h3>
+        </div> -->
+        <div class="card-body bg-white border-0">
+          
+          <div *ngIf="imgPostBase64" id="carouselExampleControls" class="carousel slide" data-ride="carousel">
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img class="d-block w-100" src="{{imgPostBase64}}" alt="Slide">
+              </div>
+            </div>
+          </div>
+          <br>
+          <p>
+            {{texto}}
+          </p>
+
+          <div id="miDiv" #divCapturar [hidden]="true">
+            <canvas #canvas></canvas>
+          </div>
+
+        </div>
+        
+        <div class="card-footer py-4">
+          <div class="text-right">
+            <button type="button" class="btn btn-tn btn-info" (click)="open(modalNuevo);clearImage()" style="margin-top: 4px;">
+              Redactar
+            </button>
+            <button type="button" class="btn btn-tn btn-primary"
+             (click)="generarPost()" 
+             [disabled]="link_archivo === null || texto === '' || generado" 
+             [hidden]="link_archivo === null || texto === '' || generado"
+             style="margin-top: 4px;">
+              Postear
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<ng-template #modalNuevo let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">
+      Nuevo Post
+    </h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    
+    <div class="form-group">
+      <textarea id="texto" name="texto" rows="5" class="form-control" placeholder="Post" [(ngModel)]="texto"></textarea>
+    </div>
+    <br>
+    
+    <div class="row">
+      <div class="col-12">
+        <label for="imagen">Imagen (JPG)</label>
+        <input type="file" name="imagen" id="imagen" (change)="capturarFile($event)" #fileInput accept="image/jpeg">
+      </div>        
+      <br><br>
+      <div class="col-12" style="margin-top: 8px;">
+        <img *ngIf="previsualizacion" src="{{previsualizacion}}" alt="" width="200" height="200">
+      </div>
+    </div>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-sm btn-info" (click)="modal.close('Save click')">Atrás</button>
+    <button type="button" class="btn btn-sm btn-primary" (click)="modal.close('Save click')">Aceptar</button>
+  </div>
+</ng-template>
+
+

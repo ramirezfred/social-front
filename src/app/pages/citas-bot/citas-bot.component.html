@@ -1,0 +1,189 @@
+<div class="header py-7 py-lg-7" #gradiente>
+  <div class="container">
+    <div class="header-body text-center mb-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-6">
+          <h1 class="text-white">Citas {{empresa}}</h1>
+          <!-- <p class="text-lead text-light">Use these awesome forms to login or create new account in your project for free.</p> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="separator separator-bottom separator-skew zindex-100">
+    <svg x="0" y="0" viewBox="0 0 2560 100" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+      <polygon class="fill-default" points="2560 0 2560 100 0 100"></polygon>
+    </svg>
+  </div>
+</div>
+<!-- Page content -->
+<div class="container mt--8 ">
+  <div *ngIf="flag == 1" class="row justify-content-center">
+    <div class="col-md-12">
+      <div class="card bg-secondary shadow border-0">
+        <!-- <div class="card-header bg-transparent pb-5">
+          <div class="text-muted text-center mt-2 mb-3"><small>Sign in with</small></div>
+          <div class="btn-wrapper text-center">
+            <a href="javascript:void(0)" class="btn btn-neutral btn-icon">
+              <span class="btn-inner--icon"><img src="../assets/img/icons/common/github.svg"></span>
+              <span class="btn-inner--text">Github</span>
+            </a>
+            <a href="javascript:void(0)" class="btn btn-neutral btn-icon">
+              <span class="btn-inner--icon"><img src="../assets/img/icons/common/google.svg"></span>
+              <span class="btn-inner--text">Google</span>
+            </a>
+          </div>
+        </div> -->
+        <div class="card-body">
+
+          <div class="div-card wrapper-calendar">
+            <div class="header-calendar">
+              <div>
+                <button (click)="changeMonth(-1)" class="btn-prev">Antes</button>
+              </div>
+              <h1>{{dateSelect | date:'MMMM, yyyy'}}</h1>
+              <div>
+                <button (click)="changeMonth(1)" class="btn-next">Siguiente</button>
+              </div>
+            </div>
+            <ol>
+              <li *ngFor="let day of week" class="day-name">{{day | slice:0:3}}</li>
+
+              <li (click)="clickDay(day)" [style.gridColumnStart]="first ? day?.indexWeek : 'auto'"
+                *ngFor="let day of monthSelect;let first = first">
+                <span [ngClass]="{ 'eventos': day.citas.length > 0 }">
+                  {{day?.value}}
+                </span>
+              </li>
+            </ol>
+          </div>
+          <hr>
+          <div *ngIf="citas.length > 0" class="container">
+            <h3>Citas de: {{dateValue | date}}</h3>
+            <div class="cita"
+              *ngFor="let cita of citas; let i = index">
+                <div class="row borde-redondeado"
+                  (click)="clickCita(cita,i)">
+                    <div class="col-md-6">
+                        <h5>{{cita.motivo}}</h5>
+                    </div>
+                    <div class="col-md-3">
+                        <p>{{cita.hora}}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                </div>
+            </div>
+          </div>
+          
+        </div> 
+
+      </div>
+
+    </div>
+  </div>
+
+  <div *ngIf="flag == 2" class="row justify-content-center">
+    <div class="col-md-12">
+      <div class="card bg-secondary shadow border-0">
+        
+        <div class="card-body">
+
+          <div class="btn-wrapper text-right">
+            <a href="javascript:void(0)" class="mt-1 btn btn-sm btn-neutral btn-icon"
+              (click)="atras()">
+              <span class="btn-inner--icon"><i class="fas fa-arrow-left"></i></span>
+              <span class="btn-inner--text">Atrás</span>
+            </a>
+          </div>
+
+          <form autocomplete="off" [formGroup]="myForm" >
+            <!-- <h6 class="heading-small text-muted mb-4">Cita</h6>
+            <div class="pl-lg-4"> -->
+
+              <div class="row">
+                <div class="col-lg-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-motivo">Motivo</label>
+                    <input type="text" id="input-motivo" class="form-control" placeholder="Motivo" formControlName="motivo" [class.is-invalid]="motivoNoValido">
+                    <small *ngIf="motivoNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-lg-6">
+                  <form>
+                    <div class="form-group">
+                      <label class="form-control-label" for="input-fecha">Fecha</label>
+                      <div class="input-group">
+                        <input class="form-control" placeholder="dd/mm/yyyy"
+                                #c1="ngModel" [(ngModel)]="model1" name="d1" ngbDatepicker #d1="ngbDatepicker">
+                        <div class="input-group-append">
+                          <button class="btn btn-outline-secondary calendar fecha" (click)="d1.toggle()" type="button"></button>
+                        </div>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-hora">Hora</label>
+                    <!-- <input type="text" id="input-hora" class="form-control" placeholder="Hora" formControlName="hora" [class.is-invalid]="horaNoValido"> -->
+                    <input type="time" id="hora" class="form-control" placeholder="Hora"  formControlName="hora" [class.is-invalid]="horaNoValido">
+                    <small *ngIf="horaNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-cliente">Cliente</label>
+                    <input type="text" id="input-cliente" class="form-control" placeholder="Cliente" formControlName="nombre" [class.is-invalid]="nombreNoValido">
+                    <small *ngIf="nombreNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-telefono">Teléfono del cliente</label>
+                    <input type="text" id="input-telefono" class="form-control" placeholder="Teléfono del cliente" formControlName="telefono" [class.is-invalid]="telefonoNoValido">
+                    <small *ngIf="telefonoNoValido" class="text-danger">
+                      Campo requerido (10 dígitos)
+                    </small>
+                  </div>
+                </div>
+              </div>
+
+            <!-- </div> -->
+            
+          </form>
+          
+        </div> 
+        <div class="card-footer py-4">
+         
+          <div class="btn-wrapper text-center">
+            <a href="javascript:void(0)" class="mt-1 btn btn-neutral btn-icon" (click)="eliminar()">
+              <span class="btn-inner--icon"><i class="fas fa-trash-alt"></i></span>
+              <span class="btn-inner--text">Eliminar</span>
+            </a>
+            <a href="javascript:void(0)" class="mt-1 btn btn-neutral btn-icon" (click)="guardar(c1)">
+              <span class="btn-inner--icon"><i class="fas fa-edit"></i></span>
+              <span class="btn-inner--text">Editar</span>
+            </a>
+          </div> 
+           
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,355 @@
+<div class="header py-7 py-lg-7" #gradiente>
+  <div class="container">
+    <div class="header-body text-center mb-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-6">
+          <h1 class="text-white">Bienvenido {{empresa}}!</h1>
+          <!-- <p class="text-lead text-light">Use these awesome forms to login or create new account in your project for free.</p> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="separator separator-bottom separator-skew zindex-100">
+    <svg x="0" y="0" viewBox="0 0 2560 100" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+      <polygon class="fill-default" points="2560 0 2560 100 0 100"></polygon>
+    </svg>
+  </div>
+</div>
+<!-- Page content -->
+<div class="container mt--8 ">
+  <div class="row justify-content-center">
+    <div class="col-md-12">
+      <div class="card bg-secondary shadow border-0">
+        <!-- <div class="card-header bg-transparent pb-5">
+          <div class="text-muted text-center mt-2 mb-3"><small>Sign in with</small></div>
+          <div class="btn-wrapper text-center">
+            <a href="javascript:void(0)" class="btn btn-neutral btn-icon">
+              <span class="btn-inner--icon"><img src="../assets/img/icons/common/github.svg"></span>
+              <span class="btn-inner--text">Github</span>
+            </a>
+            <a href="javascript:void(0)" class="btn btn-neutral btn-icon">
+              <span class="btn-inner--icon"><img src="../assets/img/icons/common/google.svg"></span>
+              <span class="btn-inner--text">Google</span>
+            </a>
+          </div>
+        </div> -->
+        <div class="card-body">
+          
+          
+          <form autocomplete="off" [formGroup]="myForm" >
+            <h6 class="heading-small text-muted mb-4">Información de la Marca</h6>
+            <div class="pl-lg-4">
+              <div class="row">
+                <div class="col-lg-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-email">Email</label>
+                    <input type="text" id="input-email" class="form-control" placeholder="Email" formControlName="email" [class.is-invalid]="emailNoValido" (keyup)="emailKeyup()">
+                    <small *ngIf="emailNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+                
+              </div>
+
+            </div>
+
+            <div class="pl-lg-4">
+              <div class="row">
+                <div class="col-lg-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-telefono">Teléfono</label>
+                    <input type="text" id="input-telefono" class="form-control" placeholder="Teléfono" formControlName="telefono" [class.is-invalid]="telefonoNoValido">
+                    <small *ngIf="telefonoNoValido" class="text-danger">
+                      Campo requerido (10 dígitos)
+                    </small>
+                  </div>
+                </div>
+                
+              </div>
+
+            </div>
+
+            <!-- <div class="pl-lg-4">
+              <div class="row">
+                <div class="col-lg-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-marca">Nombre de marca</label>
+                    <input type="text" id="input-marca" class="form-control" placeholder="Nombre de marca" formControlName="marca" [class.is-invalid]="marcaNoValido">
+                    <small *ngIf="marcaNoValido" class="text-danger">
+                      Ingrese 3 letras (como mínimo)
+                    </small>
+                  </div>
+                </div>
+                
+              </div>
+
+            </div> -->
+
+            <hr class="my-4" />
+            <h6 class="heading-small text-muted mb-4">Describe el servicio que ofreces</h6>
+            <div class="pl-lg-4">
+              <div class="row">
+                <div class="col-lg-12">
+                  <div class="card">
+                    <div class="card-header">
+                      <div class="col-12 text-center">
+                        <a class="btn btn-sm btn-outline-warning" (click)="aCrearService(modalServicio)" style="width: 30%;">Nuevo</a>
+                      </div>
+                    </div>
+                    <div class="card-body" style="max-width: 100%; overflow-x: auto;">
+                      <span *ngFor="let item of servicios; let i = index"
+                        class="badge badge-primary badge-pill align-items-center">
+                        {{ item }} 
+                        <button type="button" class="btn btn-danger btn-icon btn-sm ml-2" (click)="removeServiceForm(i)"><i class="fas fa-times"></i></button>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                
+              </div>
+
+            </div>
+
+            <!-- <hr class="my-4" />
+            <h6 class="heading-small text-muted mb-4">Adjunta tu logo en PNG</h6>
+            <div class="pl-md-4" #myDiv>
+              <div class="row">
+                <div class="col-md-12">
+                  
+                  <div class="form-group">
+                    <div class="wrapper">
+                      <div class="position-relative">
+                          <h3 class="etiqueta">Subir imagen</h3>
+                          <input class="input-file" (change)="capturarFile($event)" type="file" accept="image/png">
+                          <div class="preview-img" *ngIf="previsualizacion">
+                              <button class="clear-image" type="button" (click)="clearImage()" >Clear</button>
+                              <img  [src]="previsualizacion" alt="">
+                          </div>
+
+                      </div>
+                    
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+              
+              
+            </div> -->
+
+            <!-- <hr class="my-4" />
+            <h6 class="heading-small text-muted mb-4">Selecciona los colores de tu marca</h6>
+            <div class="pl-lg-4">
+
+              <div class="row">
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-color_aa">Seleccione</label>
+                    <input style="cursor: pointer;" type="color" id="input-color_aa" class="form-control" formControlName="color_a" (ngModelChange)="modelChangedA($event)">
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-color_a">Hexadecimal</label>
+                    <input type="text" id="input-color_a" class="form-control" placeholder="Hexadecimal" formControlName="color_aa" [class.is-invalid]="color_aNoValido">
+                    <small *ngIf="color_aNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="row">
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-color_bb">Seleccione</label>
+                    <input style="cursor: pointer;" type="color" id="input-color_bb" class="form-control" formControlName="color_b" (ngModelChange)="modelChangedB($event)">
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-color_b">Hexadecimal</label>
+                    <input type="text" id="input-color_b" class="form-control" placeholder="Hexadecimal" formControlName="color_bb" [class.is-invalid]="color_bNoValido">
+                    <small *ngIf="color_bNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-color_cc">Seleccione</label>
+                    <input style="cursor: pointer;" type="color" id="input-color_cc" class="form-control" formControlName="color_c" (ngModelChange)="modelChangedC($event)">
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-color_c">Hexadecimal</label>
+                    <input type="text" id="input-color_c" class="form-control" placeholder="Hexadecimal" formControlName="color_cc" [class.is-invalid]="color_cNoValido">
+                    <small *ngIf="color_cNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+              </div>
+
+            </div> -->
+
+            <hr class="my-4" />
+            <h6 class="heading-small text-muted mb-4">Elige un tipo de fuente</h6>
+            <div class="pl-lg-4">
+              <div class="row">
+                <div class="col-12">
+                  <div class="form-group">
+                    <select id="input-font" class="form-control"
+                      name="font" formControlName="font">
+                      <option *ngFor="let fuente of nombres_fuentes" [value]="fuente">{{fuente}}</option>
+                    </select>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+
+            <hr class="my-4" />
+            <h6 class="heading-small text-muted mb-4">Planifica tus publicaciones</h6>
+            <div class="pl-lg-4">
+              <div class="row">
+                <div class="col-12 text-center">
+                  <a class="btn btn-sm btn-outline-warning" (click)="openLg(modalHorario)" style="width: 30%;">Horario</a>
+                </div>
+                
+              </div>
+
+            </div>
+            
+          </form>
+
+          <br>
+          <hr class="my-4" />
+          <div class="pl-lg-4">
+            <div class="row">
+              <div class="col-12 text-center">
+                <a class="btn btn-primary" (click)="guardar()" style="width: 80%;">Sguiente</a>
+              </div>
+              
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<ng-template #modalServicio let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title"><i class="ni ni-settings-gear-65"> Nuevo servicio</i></h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <form autocomplete="off" #forma="ngForm">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="form-group">
+            <label class="form-control-label" for="input-data">Servicio</label>
+            <input type="text" id="input-data" class="form-control" placeholder="Ejemplo: Venta de comida" 
+            name="data"
+            [class.is-invalid]="data.invalid && data.touched"
+            required
+            minlength="3"
+            maxlength="100" 
+            [(ngModel)]="service_description"
+            #data="ngModel">
+            <small *ngIf="data.invalid && data.touched"
+                class="form-text text-danger">Campo requerido</small>
+          </div>
+          
+        </div>
+      </div>
+    </form>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-sm btn-info" (click)="modal.close('Save click')">Atrás</button>
+    <button type="button" class="btn btn-sm btn-primary" (click)="newService(forma)">Aceptar</button>
+  </div>
+</ng-template>
+
+<ng-template #modalHorario let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title"><i class="ni ni-settings-gear-65"> Planificación</i></h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+
+    <div class="container">
+      <h6 class="heading-small text-muted mb-4">Selecciona uno o varios días y hora para tus Posts</h6>
+
+      <hr class="mt-5" />
+        <p style="color: red;">
+          Nuestra inteligencia artificial generará automáticamente tu primer post en un plazo de 24 horas
+        </p>
+      <hr class="mb-5" />
+
+      <div class="row">
+        <div class="col">
+          <div class="form-check">
+            <input type="checkbox" class="form-check-input" [(ngModel)]="allDias" name="allDias" autocomplete="off" (click)="toggleDaysSelection()">
+            <label class="form-check-label" for="allDias">Seleccionar todos los dias</label>
+          </div>
+        </div>
+      </div>
+      <br>
+
+      <div class="row">
+        <div class="col-md-6" *ngFor="let dia of marca_horario">
+          <div class="card">
+            <div class="card-header">
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" [(ngModel)]="dia.sel" name="dias" [value]="dia.nombre" autocomplete="off">
+                <label class="form-check-label" for="dias">{{ dia.nombre }}</label>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-6">
+                  <div class="form-group">
+                    <label for="hora">Hora:</label>
+                    <select class="form-control" [(ngModel)]="dia.hora" name="hora">
+                      <option *ngFor="let hora of horas" [value]="hora">{{ hora }}</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="form-group">
+                    <label for="minutos">Minutos:</label>
+                    <select class="form-control" [(ngModel)]="dia.minutos" name="minutos">
+                      <option *ngFor="let minuto of minutos" [value]="minuto">{{ minuto }}</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-sm btn-info" (click)="modal.close('Save click')">Atrás</button>
+    <button type="button" class="btn btn-sm btn-primary" (click)="modal.close('Save click')">Aceptar</button>
+  </div>
+</ng-template>

@@ -1,0 +1,146 @@
+<div class="header pb-8 pt-5 pt-md-8" #gradiente >
+  
+</div>
+<!-- Page content -->
+<div class="container-fluid mt--7">
+  <!-- Table -->
+  <div [hidden]="!lista" class="row">
+    <div class="col">
+      <div class="card shadow">
+        <!-- <div class="card-header border-0">
+          <h3 class="mb-0">Lista de Negocios</h3>
+        </div> -->
+        <div class="card-header bg-white border-0">
+          <div class="row align-items-center">
+            <div class="col-8">
+              <h3 class="mb-0">Mis redes</h3>
+            </div>
+            <!-- <div class="col-4 text-right">
+              <a class="btn btn-sm btn-primary" (click)="aCrear(modalRed)">Nueva</a>
+            </div> -->
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table align-items-center table-flush">
+            <thead class="thead-light">
+              <tr>
+                <th scope="col">Marca</th>
+                <th scope="col">Redes</th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of listado | slice:desde1:hasta1; let i = index">
+                <td>
+                  {{item.nombre}}
+                </td>
+                <td>
+                  <div *ngFor="let red of item.redes">
+                    <span *ngIf="red.tipo == 1" class="badge badge-pill badge-primary mt-1">
+                      <i class="fab fa-facebook"></i> Facebook
+                    </span>
+                    <span *ngIf="red.tipo == 2" class="badge badge-pill badge-danger mt-1">
+                      <i class="fab fa-instagram"></i> Instagram
+                    </span>
+                    <span *ngIf="red.tipo == 3" class="badge badge-pill badge-info mt-1">
+                      <i class="fab fa-twitter"></i> Twitter
+                    </span>  
+                  </div>
+                </td>
+                <td class="text-right">
+                  <!-- <a class="btn btn-sm btn-primary" (click)="aEditar(modalRed, item, i)">Editar</a> -->
+                  <button class="btn btn-sm btn-primary" (click)="aEditar(item, i)" [disabled]="item.redes.length == 0">Planificar</button>
+                </td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer py-4">
+          <br>
+          <mat-paginator #paginador1 [length]="listado.length" [pageSize]="pageSize1" (page)="cambiarpagina1($event)">
+          </mat-paginator> 
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div [hidden]="lista" class="row">
+    <div class="col-xl-12 order-xl-1">
+      <div class="card bg-secondary shadow">
+        <div class="card-header bg-white border-0">
+          <div class="row align-items-center">
+            <div class="col-6">
+              <h3 class="mb-0">Planificación</h3>
+            </div>
+            <!-- <div class="col-6 text-right">
+              <a class="btn btn-sm btn-primary" (click)="updatePlanning()">Actualizar</a>
+            </div> -->
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="container">
+            <h6 class="heading-small text-muted mb-4">Selecciona uno o varios días y hora para tus Posts</h6>
+
+            <hr class="mt-5" />
+              <p style="color: red;">
+                Nuestra inteligencia artificial generará automáticamente tu primer post en un plazo de 12 horas
+              </p>
+            <hr class="mb-5" />
+
+            <div class="row">
+              <div class="col">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" [(ngModel)]="allDias" name="allDias" autocomplete="off" (click)="toggleDaysSelection()">
+                  <label class="form-check-label" for="allDias">Seleccionar todos los dias</label>
+                </div>
+              </div>
+            </div>
+            <br>
+
+            <div class="row">
+              <div class="col-md-6" *ngFor="let dia of marca_horario">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="form-check">
+                      <input type="checkbox" class="form-check-input" [(ngModel)]="dia.sel" name="dias" [value]="dia.nombre" autocomplete="off">
+                      <label class="form-check-label" for="dias">{{ dia.nombre }}</label>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-6">
+                        <div class="form-group">
+                          <label for="hora">Hora:</label>
+                          <select class="form-control" [(ngModel)]="dia.hora" name="hora">
+                            <option *ngFor="let hora of horas" [value]="hora">{{ hora }}</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="form-group">
+                          <label for="minutos">Minutos:</label>
+                          <select class="form-control" [(ngModel)]="dia.minutos" name="minutos">
+                            <option *ngFor="let minuto of minutos" [value]="minuto">{{ minuto }}</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <br>
+          <a class="btn btn-info" (click)="atras()">Atrás</a>
+          <a class="btn btn-primary" (click)="editar()">Actualizar</a>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

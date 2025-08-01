@@ -1,0 +1,160 @@
+/*
+  Max width before this PARTICULAR table gets nasty. This query will take effect for any screen smaller than 760px and also iPads specifically.
+  */
+  @media
+    only screen 
+    and (max-width: 760px), (min-device-width: 768px) 
+    and (max-device-width: 1024px)  {
+
+
+
+    /* Force table to not be like tables anymore */
+    table, thead, tbody, th, td, tr {
+      display: block;
+    }
+
+    /* Hide table headers (but not display: none;, for accessibility) */
+    thead tr {
+      position: absolute;
+      top: -9999px;
+      left: -9999px;
+    }
+
+    tr {
+      margin: 0 0 1rem 0;
+    }
+      
+    tr:nth-child(odd) {
+      background: #ccc;
+    }
+    
+    td {
+      /* Behave  like a "row" */
+      border: none;
+      border-bottom: 1px solid #eee;
+      position: relative;
+      padding-left: 30%;
+    }
+
+    td:before {
+      /* Now like a table header */
+      position: absolute;
+      /* Top/left values mimic padding */
+      top: 0;
+      left: 6px;
+      width: 45%;
+      padding-right: 10px;
+      white-space: nowrap;
+    }
+
+    /*
+    Label the data
+    You could also use a data-* attribute and content for this. That way "bloats" the HTML, this way means you need to keep HTML and CSS in sync. Lea Verou has a clever way to handle with text-shadow.
+    */
+    td:nth-of-type(1):before { content: "FECHA"; }
+    td:nth-of-type(2):before { content: "HORA"; }
+    td:nth-of-type(3):before { content: "CLIENTE"; }
+    td:nth-of-type(4):before { content: "TELÉFONO"; }
+    td:nth-of-type(5):before { content: "MOTIVO"; }
+  }
+
+  *{
+    outline: none !important
+  }
+
+  .wrapper-calendar{
+    margin:1rem;
+    padding: .5rem;
+    border: solid 1px #eaeaea;
+    box-shadow: 0 0 10px #e4e4e4;
+  }
+
+  .div-card {
+    text-align: center;
+    /*width: 300px;*/
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+      Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  }
+  
+  ol {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin: 0;
+    padding: 0;
+  }
+  
+  li {
+    padding: .25rem;
+    font-size: 1.5ch;
+    cursor: pointer;
+  }
+  li:hover{
+    font-weight: 600;
+  }
+  h2 {
+    margin-bottom: 4px;
+    padding: 0;
+  }
+  
+  .first-day {
+    grid-column-start: var(--first-day-start, 0);
+  }
+  
+  .day-name {
+    background: #eee;
+    font-weight: bold;
+    font-size: 12px;
+    margin-bottom: 2px;
+    padding: 4px;
+    text-align: center;
+  }
+  
+  .header-calendar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    align-content: center;
+  }
+  
+  .header-calendar h1 {
+    width: 100%;
+    font-size: 13px;
+  }
+  
+  .header-calendar button {
+    cursor: pointer;
+    background-color: transparent;
+    border: 0;
+  }
+
+  .eventos{
+    color : red;
+    text-decoration: underline;
+    text-decoration-color: red; /* Cambia el color a rojo */
+  }
+
+  .borde-redondeado {
+    border: 1px solid #ccc; /* Borde de 1 píxel con color gris */
+    border-radius: 8px; /* Radio del borde redondeado en píxeles */
+    padding: 10px; /* Espacio interno del borde */
+  }
+
+  .borde-redondeado:hover {
+    box-shadow: 0 0 10px #e4e4e4; /* Sombra al hacer hover */
+    transition: box-shadow 0.3s ease; /* Transición suave para la sombra */
+  }
+
+  .cita{
+    padding: .25rem;
+    font-size: 1.5ch;
+    cursor: pointer;
+  }
+
+  .fecha{
+    //color: #296a5c;
+    background-color: #c7bebe;
+    background-image: none;
+    border-color: #c7bebe;
+    border-width: 1px;
+  }

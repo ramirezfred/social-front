@@ -1,0 +1,191 @@
+<div class="header py-7 py-lg-7" #gradiente>
+  <div class="container">
+    <div class="header-body text-center mb-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-6">
+          <h1 class="text-white">Bienvenido {{empresa}}!</h1>
+          <!-- <p class="text-lead text-light">Use these awesome forms to login or create new account in your project for free.</p> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="separator separator-bottom separator-skew zindex-100">
+    <svg x="0" y="0" viewBox="0 0 2560 100" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+      <polygon class="fill-default" points="2560 0 2560 100 0 100"></polygon>
+    </svg>
+  </div>
+</div>
+<!-- Page content -->
+<div class="container mt--8 ">
+  <div class="row justify-content-center">
+    <div class="col-md-12">
+      <div class="card bg-secondary shadow border-0">
+        <!-- <div class="card-header bg-transparent pb-5">
+          <div class="text-muted text-center mt-2 mb-3"><small>Sign in with</small></div>
+          <div class="btn-wrapper text-center">
+            <a href="javascript:void(0)" class="btn btn-neutral btn-icon">
+              <span class="btn-inner--icon"><img src="../assets/img/icons/common/github.svg"></span>
+              <span class="btn-inner--text">Github</span>
+            </a>
+            <a href="javascript:void(0)" class="btn btn-neutral btn-icon">
+              <span class="btn-inner--icon"><img src="../assets/img/icons/common/google.svg"></span>
+              <span class="btn-inner--text">Google</span>
+            </a>
+          </div>
+        </div> -->
+        <div class="card-body">
+          
+          
+          <form autocomplete="off" [formGroup]="myForm" >
+
+            <div class="pl-lg-4">
+              <div class="row">
+                <div class="col-lg-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-marca">Nombre Comercial</label>
+                    <input type="text" id="input-marca" class="form-control" placeholder="Nombre de marca" formControlName="marca" [class.is-invalid]="marcaNoValido">
+                    <small *ngIf="marcaNoValido" class="text-danger">
+                      Ingrese 3 letras (como mínimo)
+                    </small>
+                  </div>
+                </div>
+                
+              </div>
+
+            </div>
+            
+            <hr class="my-4" />
+            <h6 class="heading-small text-muted mb-4">Adjunta tu logo en PNG</h6>
+            <div class="pl-md-4">
+              <div class="row">
+                <div class="col-md-12">
+                  
+                  <div class="form-group">
+                    <!--- DEFINIER COMPONENTE DE FILE-->
+                    <div class="wrapper">
+                      <div class="position-relative">
+                          <h3 class="etiqueta">Subir imagen</h3>
+                          <input class="input-file" (change)="capturarFile($event)" type="file" accept="image/png">
+                          <div class="preview-img" *ngIf="previsualizacion">
+                              <button class="clear-image" type="button" (click)="clearImage()" >Clear</button>
+                              <img  [src]="previsualizacion" alt="">
+                          </div>
+                        
+                          <!-- <div class="p-1">
+                              <small>Se aceptan archivos imágenes de tipo .png</small>
+                          </div>
+                          <div class="wrapper-button" *ngIf="previsualizacion && estado === 'No Pagado' ">
+                              <button type="button" class="button-subir" [disabled]="loading" (click)="subirArchivo()">
+                                  {{(loading) ? 'Cargando.....' : 'Subir Archivo'}}
+                              </button>
+                          </div>
+                          <br> -->
+                          <!-- <div class="wrapper-button" *ngIf="previsualizacion">
+                            <button type="button" class="button-subir" [disabled]="loading" (click)="subirArchivoV2()">
+                                {{(loading) ? 'Cargando.....' : 'Subir Archivo V2'}}
+                            </button>
+                          </div> -->
+
+                      </div>
+                    
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+              
+              
+            </div>
+
+            <hr class="my-4" />
+            <h6 class="heading-small text-muted mb-4">Selecciona los colores de tu marca</h6>
+            <div class="pl-lg-4">
+
+              <div class="row">
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-color_aa">Seleccione</label>
+                    <input style="cursor: pointer;" type="color" id="input-color_aa" class="form-control" formControlName="color_a" (ngModelChange)="modelChangedA($event)">
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-color_a">Hexadecimal</label>
+                    <input type="text" id="input-color_a" class="form-control" placeholder="Hexadecimal" formControlName="color_aa" [class.is-invalid]="color_aNoValido">
+                    <small *ngIf="color_aNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="row">
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-color_bb">Seleccione</label>
+                    <input style="cursor: pointer;" type="color" id="input-color_bb" class="form-control" formControlName="color_b" (ngModelChange)="modelChangedB($event)">
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-color_b">Hexadecimal</label>
+                    <input type="text" id="input-color_b" class="form-control" placeholder="Hexadecimal" formControlName="color_bb" [class.is-invalid]="color_bNoValido">
+                    <small *ngIf="color_bNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-color_cc">Seleccione</label>
+                    <input style="cursor: pointer;" type="color" id="input-color_cc" class="form-control" formControlName="color_c" (ngModelChange)="modelChangedC($event)">
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-color_c">Hexadecimal</label>
+                    <input type="text" id="input-color_c" class="form-control" placeholder="Hexadecimal" formControlName="color_cc" [class.is-invalid]="color_cNoValido">
+                    <small *ngIf="color_cNoValido" class="text-danger">
+                      Campo requerido
+                    </small>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            
+            
+          </form>
+
+          <div id="miDiv" #divCapturar [hidden]="true">
+            <canvas #canvas></canvas>
+          </div>
+
+          <div id="miDiv2" #divCapturar2 [hidden]="true">
+            <canvas #canvas2></canvas>
+          </div>
+
+          <br>
+          <hr class="my-4" />
+          <div class="pl-lg-4">
+            <div class="row">
+              <div class="col-12 text-center">
+                <a class="btn btn-primary" (click)="guardar()" style="width: 80%;">Aceptar</a>
+              </div>
+              
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+

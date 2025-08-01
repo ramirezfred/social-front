@@ -1,0 +1,314 @@
+<div class="header pb-8 pt-5 pt-md-8" #gradiente >
+  
+</div>
+<!-- Page content -->
+<div class="container-fluid mt--7">
+  <!-- Table -->
+  <div [hidden]="!lista"class="row">
+    <div class="col">
+      <div class="card shadow">
+        <!-- <div class="card-header border-0">
+          <h3 class="mb-0">Lista de Negocios</h3>
+        </div> -->
+        <div class="card-header bg-white border-0">
+          <div class="row align-items-center">
+            <div class="col-8">
+              <h3 class="mb-0">Mis redes</h3>
+            </div>
+            <!-- <div class="col-4 text-right">
+              <a class="btn btn-sm btn-primary" (click)="aCrear(modalRed)">Nueva</a>
+            </div> -->
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table align-items-center table-flush">
+            <thead class="thead-light">
+              <tr>
+                <th scope="col">Marca</th>
+                <th scope="col">Facebook</th>
+                <th scope="col">Instagram</th>
+                <!-- <th scope="col">Twitter</th> -->
+                <!-- <th scope="col"></th> -->
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of listado | slice:desde1:hasta1; let i = index">
+                <td>
+                  {{item.nombre}}
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-primary" (click)="loginWithFacebook(item, 1)" [disabled]="item.disabled_1">
+                    <i class="fab fa-facebook"></i> Facebook
+                  </button>
+                  <button type="button" class="btn btn-outline-danger btn-icon btn-sm ml-2" (click)="aEliminar2(1, item.redes)" ngbTooltip="Eliminar" [hidden]="!item.disabled_1"><i class="fas fa-times"></i></button>
+                  <div class="mt-1" *ngIf="item.disabled_1">Agregada</div>
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-danger" (click)="loginWithInstagram(item, 2)" [disabled]="item.disabled_2">
+                    <i class="fab fa-instagram"></i> Instagram
+                  </button>
+                  <button type="button" class="btn btn-outline-danger btn-icon btn-sm ml-2" (click)="aEliminar2(2, item.redes)" ngbTooltip="Eliminar" [hidden]="!item.disabled_2"><i class="fas fa-times"></i></button>
+                  <div class="mt-1" *ngIf="item.disabled_2">Agregada</div>
+                </td>
+                <!-- <td>
+                  <button class="btn btn-sm btn-info" (click)="aCrear(modalRed, item, 3)" [disabled]="item.disabled_3 || true">
+                    <i class="fab fa-twitter"></i> Twitter
+                  </button>
+                  <button type="button" class="btn btn-outline-danger btn-icon btn-sm ml-2" (click)="aEliminar2(3, item.redes)" ngbTooltip="Eliminar" [hidden]="!item.disabled_3"><i class="fas fa-times"></i></button>
+                  <div class="mt-1" *ngIf="item.disabled_3">Agregada</div>
+                </td> -->
+                <!-- <td class="text-right">
+                  <a class="btn btn-sm btn-primary" (click)="aEliminar(item.redes)">Eliminar</a>
+                </td> -->
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer py-4">
+          <br>
+          <div class="row" *ngIf="listado.length > 0">
+            <div class="col-12 text-center">
+              <button type="button" style="width: 80%;" 
+              class="btn btn-sm btn-outline-warning" (click)="aPlanificar()">
+                Planificar Posts
+              </button>
+            </div>
+          </div>
+          
+          <br>
+          <mat-paginator #paginador1 [length]="listado.length" [pageSize]="pageSize1" (page)="cambiarpagina1($event)">
+          </mat-paginator> 
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<ng-template #modalRed let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title"><i class="ni ni-settings-gear-65"> Nueva red social</i></h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <form autocomplete="off" #forma2="ngForm">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="form-group">
+            <div class="row">
+              <div *ngIf="red_tipo == 1" class="col-12 text-center">
+                <button class="btn btn-sm btn-block btn-primary">
+                  <i class="fab fa-facebook"></i> Facebook
+                </button>
+              </div>
+              <div *ngIf="red_tipo == 2" class="col-12 text-center">
+                <button class="btn btn-sm btn-block btn-danger">
+                  <i class="fab fa-instagram"></i> Instagram
+                </button>
+              </div>
+              <div *ngIf="red_tipo == 3" class="col-12 text-center">
+                <button class="btn btn-sm btn-block btn-info">
+                  <i class="fab fa-twitter"></i> Twitter
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-control-label" for="input-marca">Marca</label>
+            <select id="input-marca" class="form-control"
+              name="marca"
+              [class.is-invalid]="marca.invalid && marca.touched"
+              required
+              [(ngModel)]="red_marca"
+              #marca="ngModel"
+              [disabled]="true">
+              <option *ngFor="let marca of marcas" [value]="marca.id">{{marca.nombre}}</option>
+            </select>
+
+            <small *ngIf="marca.invalid && marca.touched"
+                class="form-text text-danger">Campo requerido</small>
+          </div>
+          <!-- <div class="form-group">
+            <label class="form-control-label" for="input-tipo">Tipo</label>
+            <select id="input-tipo" class="form-control"
+              name="tipo"
+              [class.is-invalid]="tipo.invalid && tipo.touched"
+              required
+              [(ngModel)]="red_tipo"
+              #tipo="ngModel">
+              <option value="1">Facebook</option>
+              <option value="2">Instagram</option>
+              <option value="3">Twitter</option>
+            </select>
+
+            <small *ngIf="tipo.invalid && tipo.touched"
+                class="form-text text-danger">Campo requerido</small>
+          </div> -->
+          <!-- <div class="form-group">
+            <label class="form-control-label" for="input-alias">Alias</label>
+            <input type="text" id="input-alias" class="form-control" placeholder="Alias" 
+            name="alias"
+            [class.is-invalid]="alias.invalid && alias.touched"
+            required
+            minlength="3"
+            maxlength="200" 
+            [(ngModel)]="red_alias"
+            #alias="ngModel">
+            <small *ngIf="alias.invalid && alias.touched"
+                class="form-text text-danger">Campo requerido</small>
+          </div> -->
+          <div class="form-group">
+            <label class="form-control-label" for="input-user">Usuario</label>
+            <input type="text" id="input-user" class="form-control" placeholder="Usuario/Email/Teléfono" 
+            name="user"
+            [class.is-invalid]="user.invalid && user.touched"
+            required
+            minlength="3"
+            maxlength="200" 
+            [(ngModel)]="red_user"
+            #user="ngModel">
+            <small *ngIf="user.invalid && user.touched"
+                class="form-text text-danger">Campo requerido</small>
+          </div>
+          <div class="form-group">
+            <label class="form-control-label" for="input-password">Password</label>
+            <input type="password" id="input-password" class="form-control" placeholder="Password" 
+            name="password"
+            [class.is-invalid]="password.invalid && password.touched"
+            required
+            minlength="3"
+            maxlength="200" 
+            [(ngModel)]="red_password"
+            #password="ngModel">
+            <small *ngIf="password.invalid && password.touched"
+                class="form-text text-danger">Campo requerido</small>
+          </div>
+          <div class="form-group">
+            <label class="form-control-label" for="input-password2">Repetir password</label>
+            <input type="password" id="input-password2" class="form-control" placeholder="Repetir password" 
+            name="password2"
+            [class.is-invalid]="password2.invalid && password2.touched"
+            required
+            minlength="3"
+            maxlength="200" 
+            [(ngModel)]="red_password2"
+            #password2="ngModel">
+            <small *ngIf="password2.invalid && password2.touched"
+                class="form-text text-danger">Campo requerido</small>
+          </div>
+          
+        </div>
+      </div>
+    </form>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-sm btn-info" (click)="modal.close('Save click')">Atrás</button>
+    <button type="button" class="btn btn-sm btn-primary" (click)="crear(forma2)">Aceptar</button>
+  </div>
+</ng-template>
+
+<ng-template #modalEliminar let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title"><i class="ni ni-settings-gear-65"> Eliminar</i></h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-lg-12">
+        
+        <div class="form-group">
+          <label class="form-control-label" for="input-tipo">Selecciona la red a eliminar</label>
+          <select id="input-eliminar" class="form-control"
+            name="eliminar"
+            [(ngModel)]="eliminar_id">
+            <option *ngFor="let red of redes" [value]="red.id">{{red.alias}}</option>
+          </select>
+
+        </div>
+        
+      </div>
+    </div>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-sm btn-info" (click)="modal.close('Save click')">Atrás</button>
+    <button type="button" class="btn btn-sm btn-primary" (click)="eliminar()" [disabled]="!eliminar_id">Aceptar</button>
+  </div>
+</ng-template>
+
+<ng-template #modalFacebook let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title"><i class="fab fa-facebook"></i> Páginas de Facebook</h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div class="row" *ngFor="let cuenta of cuentas_fb; let i = index">
+      <div class="col-12">
+          <!-- <label class="custom-control custom-radio">
+            <input type="radio" class="custom-control-input" name="option" [(ngModel)]="cuenta.sel" value="i" (ngModelChange)="onOptionSelected()">
+            <span class="custom-control-indicator"></span>
+            <span class="custom-control-description">Seleccionar</span>
+          </label> -->
+
+          <div class="card-header">
+            <div class="form-check">
+              <input type="checkbox" class="form-check-input" [(ngModel)]="cuenta.sel" name="cuenta" [value]="cuenta.id" autocomplete="off" (click)="toggleCuentaSelection(cuenta.id)">
+              <label class="form-check-label" for="cuenta" style="margin-top: -18px;">
+                <img src="{{ cuenta.imagen_url }}" style="border-radius: 10px;" alt="Imagen de perfil" >
+                {{ cuenta.name }}
+              </label>
+            </div>
+          </div>
+          
+      </div>
+    </div>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-sm btn-info" (click)="modal.close('Save click')">Atrás</button>
+    <button type="button" class="btn btn-sm btn-primary" (click)="crearRedMeta()">Aceptar</button>
+  </div>
+</ng-template>
+
+<ng-template #modalInstagram let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title"><i class="fab fa-instagram"></i> Cuentas de Instagram</h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div class="row" *ngFor="let cuenta of cuentas_ig; let i = index">
+      <div class="col-12">
+
+          <div class="card-header">
+            <div class="form-check">
+              <input type="checkbox" class="form-check-input" [(ngModel)]="cuenta.sel" name="cuenta" [value]="cuenta.instagram_business_account.id" autocomplete="off" (click)="toggleCuentaIgSelection(cuenta.instagram_business_account.id)">
+              <label class="form-check-label" for="cuenta" style="margin-top: -18px;">
+                <img src="{{ cuenta.instagram_business_account.profile_picture_url }}" style="border-radius: 10px; height: 60px; " alt="Imagen de perfil" >
+                {{ cuenta.instagram_business_account.username }}
+              </label>
+            </div>
+          </div>
+          
+      </div>
+    </div>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-sm btn-info" (click)="modal.close('Save click')">Atrás</button>
+    <button type="button" class="btn btn-sm btn-primary" (click)="crearRedInstagram()">Aceptar</button>
+  </div>
+</ng-template>
+
+
+
+

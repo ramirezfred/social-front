@@ -1,0 +1,177 @@
+<div class="header py-7 py-lg-7" #gradiente>
+  <div class="container">
+    <div class="header-body text-center mb-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-6">
+          <h1 class="text-white">Bienvenido!</h1>
+          <!-- <p class="text-lead text-light">Use these awesome forms to login or create new account in your project for free.</p> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="separator separator-bottom separator-skew zindex-100">
+    <svg x="0" y="0" viewBox="0 0 2560 100" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+      <polygon class="fill-default" points="2560 0 2560 100 0 100"></polygon>
+    </svg>
+  </div>
+</div>
+<!-- Page content -->
+<div class="container mt--8 ">
+  <div class="row justify-content-center">
+    <div class="col-md-12">
+      <div class="card bg-secondary shadow border-0">
+        <!-- <div class="card-header bg-transparent pb-5">
+          <div class="text-muted text-center mt-2 mb-3"><small>Sign in with</small></div>
+          <div class="btn-wrapper text-center">
+            <a href="javascript:void(0)" class="btn btn-neutral btn-icon">
+              <span class="btn-inner--icon"><img src="../assets/img/icons/common/github.svg"></span>
+              <span class="btn-inner--text">Github</span>
+            </a>
+            <a href="javascript:void(0)" class="btn btn-neutral btn-icon">
+              <span class="btn-inner--icon"><img src="../assets/img/icons/common/google.svg"></span>
+              <span class="btn-inner--text">Google</span>
+            </a>
+          </div>
+        </div> -->
+        <div class="card-body">
+          
+          <h6 class="heading-small text-muted mb-2">Cliente</h6>
+          <div class="pl-md-4">
+            <div class="row">
+
+              <div class="col-md-6">
+                <p><strong>Email:</strong> {{email}}</p>
+              </div>
+            
+              <div class="col-md-6">
+                <p><strong>Teléfono:</strong> {{telefono}}</p>
+              </div>
+            
+            </div>
+          </div>
+
+          <hr class="my-0" />
+          <h6 class="heading-small text-muted mb-2">Marca</h6>
+          <div class="pl-md-4">
+            <div class="row">
+              <div class="col-md-6">
+                <p><strong>Marca:</strong> {{marca}}</p>
+              </div>
+              <div class="col-md-6">
+                <p style="
+                  white-space: nowrap; /* Evita que el texto se divida en varias líneas */
+                  overflow: hidden; /* Oculta el contenido que excede el tamaño de la columna */
+                  text-overflow: ellipsis; /* Añade puntos suspensivos (...) al final del texto que se oculta */
+                ">
+                  <strong>Servicios:</strong> 
+                  <span *ngFor="let item of servicios; let i = index"
+                    class="badge badge-primary badge-pill align-items-center"
+                    
+                    >
+                    {{ item }} 
+                  </span>
+                  
+                </p>
+              </div>
+            </div>           
+          </div>
+
+          <hr *ngIf="obj_marca" class="my-0" />
+          <h6 *ngIf="obj_marca" class="heading-small text-muted mb-2">Vincular Redes Sociales</h6>
+          <div *ngIf="obj_marca" class="pl-md-4">
+            <div class="row">
+              <div class="col-md-6 text-center" style="margin-top: 10px;">
+                <button class="btn btn-primary" (click)="loginWithFacebook()" [disabled]="obj_marca.disabled_1" style="width: 50%;">
+                  <i class="fab fa-facebook"></i> Facebook
+                </button>
+                <button type="button" class="btn btn-outline-danger btn-icon btn-sm ml-2" (click)="aEliminar2(1, obj_marca.redes)" ngbTooltip="Eliminar" [hidden]="!obj_marca.disabled_1"><i class="fas fa-times"></i></button>
+                <div class="mt-1" *ngIf="obj_marca.disabled_1">Agregada</div>
+              </div>  
+              <div class="col-md-6 text-center" style="margin-top: 10px;">
+                <button class="btn btn-danger" (click)="loginWithInstagram()" [disabled]="obj_marca.disabled_2 || !red_fb" style="width: 50%;">
+                  <i class="fab fa-instagram"></i> Instagram
+                </button>
+                <button type="button" class="btn btn-outline-danger btn-icon btn-sm ml-2" (click)="aEliminar2(2, obj_marca.redes)" ngbTooltip="Eliminar" [hidden]="!obj_marca.disabled_2"><i class="fas fa-times"></i></button>
+                <div class="mt-1" *ngIf="obj_marca.disabled_2">Agregada</div>
+              </div>            
+            </div>           
+          </div>
+
+          
+          <div id="miDiv" #divCapturar [hidden]="true">
+            <canvas #canvas></canvas>
+          </div>     
+          
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<ng-template #modalFacebook let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title"><i class="fab fa-facebook"></i> Páginas de Facebook</h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div class="row" *ngFor="let cuenta of cuentas_fb; let i = index">
+      <div class="col-12">
+          <!-- <label class="custom-control custom-radio">
+            <input type="radio" class="custom-control-input" name="option" [(ngModel)]="cuenta.sel" value="i" (ngModelChange)="onOptionSelected()">
+            <span class="custom-control-indicator"></span>
+            <span class="custom-control-description">Seleccionar</span>
+          </label> -->
+
+          <div class="card-header">
+            <div class="form-check">
+              <input type="checkbox" class="form-check-input" [(ngModel)]="cuenta.sel" name="cuenta" [value]="cuenta.id" autocomplete="off" (click)="toggleCuentaSelection(cuenta.id)">
+              <label class="form-check-label" for="cuenta" style="margin-top: -18px;">
+                <img src="{{ cuenta.imagen_url }}" style="border-radius: 10px;" alt="Imagen de perfil" >
+                {{ cuenta.name }}
+              </label>
+            </div>
+          </div>
+          
+      </div>
+    </div>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-sm btn-info" (click)="modal.close('Save click')">Atrás</button>
+    <button type="button" class="btn btn-sm btn-primary" (click)="crearRedMeta()">Aceptar</button>
+  </div>
+</ng-template>
+
+<ng-template #modalInstagram let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title"><i class="fab fa-instagram"></i> Cuentas de Instagram</h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div class="row" *ngFor="let cuenta of cuentas_ig; let i = index">
+      <div class="col-12">
+
+          <div class="card-header">
+            <div class="form-check">
+              <input type="checkbox" class="form-check-input" [(ngModel)]="cuenta.sel" name="cuenta" [value]="cuenta.instagram_business_account.id" autocomplete="off" (click)="toggleCuentaIgSelection(cuenta.instagram_business_account.id)">
+              <label class="form-check-label" for="cuenta" style="margin-top: -18px;">
+                <img src="{{ cuenta.instagram_business_account.profile_picture_url }}" style="border-radius: 10px; height: 60px; " alt="Imagen de perfil" >
+                {{ cuenta.instagram_business_account.username }}
+              </label>
+            </div>
+          </div>
+          
+      </div>
+    </div>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-sm btn-info" (click)="modal.close('Save click')">Atrás</button>
+    <button type="button" class="btn btn-sm btn-primary" (click)="crearRedInstagram()">Aceptar</button>
+  </div>
+</ng-template>
